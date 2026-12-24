@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>剑魔排轴与技能数据</title>
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1d1b18;--sub:#6b665e;--line:#ddd8cf;--gold:#a86f00;--fill:#f2b705;--soft:#1b7f5c;--softbg:#dff3ea;--bad:#b3261e;--badbg:#fbe4e1;--wait:#cfc9be;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#151412;--card:#211f1c;--ink:#f2eee6;--sub:#a59e92;--line:#38342e;--gold:#f2b705;--fill:#f2b705;--soft:#6fd3a8;--softbg:#173a2d;--bad:#ff9a8f;--badbg:#47201c;--wait:#4a453d;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main{max-width:1500px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 10px}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--gold)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=number]{width:74px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-align:right}
+nav{display:flex;gap:6px;margin:14px 0 18px;flex-wrap:wrap}
+nav button[aria-selected=true]{background:var(--fill);border-color:var(--fill);color:#1d1b18;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.row{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+.sub{color:var(--sub);font-size:13px}
+.sum{position:sticky;top:0;z-index:5;box-shadow:0 6px 14px -10px #0008}
+.big{font-size:32px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat{min-width:74px}.stat b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--bg);margin-top:10px}
+.bar i{display:block;height:100%;border-right:2px solid var(--card);background:var(--fill);min-width:3px}
+.bar i.s{background:var(--soft)}.bar i.w{background:repeating-linear-gradient(45deg,var(--wait) 0 5px,transparent 5px 9px)}
+.two{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.two>.card{margin:0}
+@media(min-width:1000px){.two{grid-template-columns:448px minmax(0,1fr);align-items:start}}
+@media(max-width:700px){.big{font-size:26px}.sum{padding:8px 12px}.sum .row{gap:4px 14px}.stat{min-width:0}.stat b{font-size:14px}.sum .sub{font-size:12px}.bar{height:14px;margin-top:6px}.pal button{width:calc(25% - 6px)}.pal img{width:42px;height:42px}}
+.pal{display:flex;flex-wrap:wrap;gap:8px}
+.pal button{width:96px;padding:8px 4px 6px;text-align:center;line-height:1.3;font-size:13px;border-radius:10px}
+.pal img{width:52px;height:52px;display:block;margin:0 auto 4px}
+.pal small{display:block;color:var(--sub);font-size:12px;font-variant-numeric:tabular-nums}
+.pal .sf{color:var(--soft)}
+.seq{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0;min-height:60px}
+.seq li{width:112px;border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:13px;line-height:1.35;background:var(--bg);position:relative;cursor:grab}
+.seq li.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.seq li.drop{border-left:4px solid var(--gold)}
+.seq li.cd{background:var(--badbg)}
+.seq img{width:48px;height:48px;display:block;margin:2px auto}
+.seq .t{font-variant-numeric:tabular-nums;color:var(--sub);font-size:12px;display:block}
+.seq .n{font-weight:700;display:block;min-height:2.7em;display:flex;align-items:center;justify-content:center}
+.tag{display:inline-block;border-radius:5px;padding:1px 6px;font-size:12px;border:0;margin:2px 0}
+button.tag{background:var(--softbg);color:var(--soft);cursor:pointer}button.tag.off{background:transparent;color:var(--sub);text-decoration:line-through}
+.tag.r{background:var(--badbg);color:var(--bad)}.seq li.cd .tag.r{background:transparent}
+.ops{display:flex;justify-content:space-between;margin-top:4px}.ops button{padding:0 9px;border-radius:6px;font-size:13px;line-height:24px}
+.scroll{overflow-x:auto;margin:0 -16px;padding:0 16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--sub);font-weight:400;line-height:1.35;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
+td:first-child span{display:flex;align-items:center;gap:8px;font-weight:700}td img{width:34px;height:34px}
+#t3 th:last-child{text-align:left}
+td.l{text-align:left;white-space:normal;min-width:220px}
+.grp td{background:var(--bg);font-weight:700}
+ul.note{margin:0;padding-left:1.2em}ul.note li{margin:4px 0}
+[hidden]{display:none!important}
+#msg{min-height:1.6em}
+</style>
+</head>
+<body>
+<main>
+<h1>剑魔排轴与技能数据</h1>
+<div class="sub">客户端 132.4.11.131，85 级版本。动作时间是预估值，误差约 ±0.2 秒。</div>
+<nav role="tablist" id="tabs">
+<button role="tab" data-p="axis" aria-selected="true">排轴</button><button role="tab" data-p="data" aria-selected="false">技能数据</button><button role="tab" data-p="five" aria-selected="false">每 5 级倍率</button><button role="tab" data-p="buff" aria-selected="false">增益技能</button><button role="tab" data-p="help" aria-selected="false">说明</button>
+</nav>
+
+<section id="axis">
+<div class="card sum">
+<div class="row">
+<div><div class="sub">放完总时间</div><div class="big" id="total">0.00 秒</div></div>
+<div class="stat"><span class="sub">动作占用</span><b id="s_act">0.00 秒</b></div>
+<div class="stat"><span class="sub">等冷却</span><b id="s_wait">0.00 秒</b></div>
+<div class="stat"><span class="sub">柔化省下</span><b id="s_soft">0.00 秒</b></div>
+<div class="stat"><span class="sub">技能数</span><b id="s_n">0</b></div>
+<div class="stat"><span class="sub">总倍率</span><b id="s_mul">0%</b></div>
+</div>
+<div class="bar" id="bar" role="img" aria-label="时间条"></div>
+<div class="sub" id="msg" aria-live="polite"></div>
+</div>
+
+<div class="card row">
+<label>攻击速度 <input type="number" id="as" min="0" max="300" step="0.1"> %</label>
+<label>柔化后接招间隔 <input type="number" id="softT" min="0" max="3" step="0.05"> 秒</label>
+<label>冷却缩减 <input type="number" id="cdr" min="0" max="80" step="1"> %</label>
+<label><input type="checkbox" id="autoWait"> 冷却没好时自动等待</label>
+</div>
+
+<div class="two">
+<div class="card">
+<h2>点图标加入排轴</h2>
+<div class="pal" id="pal1"></div>
+<h2 style="margin-top:14px">其它动作</h2>
+<div class="pal" id="pal2"></div>
+<details style="margin-top:12px"><summary>通用技能</summary><div class="pal" id="pal3" style="margin-top:10px"></div></details>
+</div>
+
+<div class="card">
+<div class="row" style="justify-content:space-between;margin-bottom:10px">
+<h2 style="margin:0">当前排轴</h2>
+<div class="row" style="gap:6px"><button id="undo">撤销</button><button id="clear">清空</button><button id="copy">复制文字</button><button id="demo">载入示例轴</button>
+<select id="slots" aria-label="已保存的排轴"></select><button id="save">保存</button><button id="del">删除</button></div>
+</div>
+<ol class="seq" id="seq"></ol>
+</div>
+</div>
+</section>
+
+<section id="data" hidden><div class="card"><h2>技能数据</h2><p class="sub">当前等级和动作时间可以直接改，排轴会跟着变。勾了「随攻速」的会按上面的攻击速度折算。<button id="reset">恢复默认</button></p><div class="scroll"><table id="t1"></table></div></div></section>
+<section id="five" hidden><div class="card"><h2>每 5 级倍率</h2><p class="sub">放一次、所有段数打满的总和，不含特性、潜能和武器加成。列到 85 级能学的上限。</p><div class="scroll"><table id="t2"></table></div></div></section>
+<section id="buff" hidden><div class="card"><h2>增益技能</h2><div class="scroll"><table id="t3"></table></div></div></section>
+<section id="help" hidden><div class="card"><h2>计算规则</h2><ul class="note">
+<li><b>柔化</b>：魔刃狂舞、蛇腹剑：灭、蛇腹剑：旋、破天击剑、弑神剑：极后面接另一个剑魔职业技能时自动柔化，幻影会把剩下的动作打完。幻影按无限计算。</li>
+<li>后面接平A、收网、赛丽亚、等待或通用技能时不柔化，排在最后一个也不柔化。连续两个极也不柔化。</li>
+<li>点技能卡上的「柔化」可以单独关掉或打开。</li>
+<li><b>总时间</b>：从按下第一招，到最后一招动作做完。塔莫斯之袭放完后，召唤出来的塔莫斯还会自己打约 2 秒，不算占用。</li>
+<li><b>随攻速</b>：以面板攻速 58.3% 时观察到的时间为基准，按（1 + 58.3%）÷（1 + 你填的攻速）折算。没实测过的技能用客户端时长 ÷（1 + 攻速）。</li>
+<li>灭、破天击剑、极、地裂和两个觉醒：观察到的时间和客户端原始时长差不多，看起来不受攻速影响，所以默认不折算；塔莫斯之袭要长按，也不折算。这是根据观察推断的，可以在技能数据页改。</li>
+<li><b>冷却</b>：从按下技能开始算。弑神剑：极按你的潜能算，可存 2 次，每 23 秒恢复 1 次。</li>
+<li>空绝斩：地裂的 1.2 秒不含走位，退步和走回大约再加 1.4 秒，可以插一个「走位」。</li>
+<li>收网时刻每次消耗 20 层印记，这里不检查印记层数。</li>
+</ul></div></section>
+</main>
+<script src="data/skills.js"></script>
+<script>
+const DB=window.JIANMO_DATA;
+const $=i=>document.getElementById(i),AS0=58.3,KEY='jianmo_axis_v1';
+const BY=Object.fromEntries(DB.items.map(x=>[x.id,x]));
+const DEF={as:AS0,softT:.5,cdr:0,autoWait:true,lv:{},t:{},spd:{},seq:[],saved:{}};
+let S=Object.assign({},DEF),hist=[],sel=-1,uid=1;
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S=Object.assign({},DEF,o)}catch(e){}
+S.seq=(S.seq||[]).filter(x=>BY[x.id]);S.seq.forEach(x=>x.k=uid++);
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const f2=v=>v.toFixed(2),pct=v=>Math.round(v*100)+'%';
+const lvOf=x=>S.lv[x.id]??x.lv,spdOf=x=>S.spd[x.id]??x.spd,baseT=x=>S.t[x.id]??x.t;
+const timeOf=x=>baseT(x)*(spdOf(x)?(100+AS0)/(100+S.as):1);
+const mulOf=x=>x.m&&lvOf(x)>0?x.m[Math.min(lvOf(x),x.m.length)-1]:0;
+const el=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p){if(k in e)e[k]=p[k];else e.setAttribute(k,p[k])}e.append(...c);return e};
+const img=x=>el('img',{src:x.img,alt:'',draggable:false});
+
+function run(seq){
+ const cd={},out=[];let t=0,act=0,wait=0,saved=0,mul=0;
+ seq.forEach((s,i)=>{
+  const x=BY[s.id],nx=seq[i+1]&&BY[seq[i+1].id],full=s.sec??timeOf(x),c=x.cd*(x.nocdr?1:1-S.cdr/100);
+  const q=cd[x.id]||(cd[x.id]={n:x.ch||1,next:null});
+  const refill=u=>{while(q.next!==null&&q.next<=u+1e-9){q.n++;q.next=q.n<(x.ch||1)?q.next+c:null}};
+  let start=t,late=0;refill(t);
+  if(x.cd&&q.n<1){late=q.next-t;if(S.autoWait){start=q.next;refill(start)}}
+  if(x.cd){if(q.n>0)q.n--;if(q.next===null)q.next=start+c}
+  const can=!!(x.soft&&nx&&nx.job&&nx.id!==x.id),soft=can&&!s.off,occ=soft?Math.min(full,S.softT):full;
+  if(S.autoWait)wait+=late;act+=occ;saved+=full-occ;mul+=mulOf(x);
+  out.push({start,occ,full,can,soft,late,gap:start-t});t=start+occ});
+ return{out,total:t,act,wait,saved,mul}}
+
+const push=()=>{hist.push(JSON.stringify(S.seq));if(hist.length>100)hist.shift()};
+function add(id){push();const s={id,k:uid++};if(BY[id].sec!==undefined)s.sec=BY[id].sec;
+ if(sel>=0&&sel<S.seq.length-1){S.seq.splice(sel+1,0,s);sel++}else{S.seq.push(s);sel=-1}render();
+ const r=run(S.seq);$('msg').textContent=`已加入 ${BY[id].name}，放完总时间 ${f2(r.total)} 秒`}
+function move(i,j){if(j<0||j>=S.seq.length)return;push();const[a]=S.seq.splice(i,1);S.seq.splice(j,0,a);sel=j;render()}
+function del(i){push();S.seq.splice(i,1);sel=-1;render()}
+
+function palette(){
+ for(const[p,g]of[['pal1','job'],['pal2','etc'],['pal3','com']])$(p).replaceChildren(...DB.items.filter(x=>x.g===g).map(x=>{
+  const b=el('button',{type:'button',title:x.name},img(x),x.name,el('small',{},f2(x.sec??timeOf(x))+' 秒'));
+  if(x.soft)b.append(el('small',{className:'sf'},'可柔化'));b.onclick=()=>add(x.id);return b}))}
+
+let drag=-1;
+function render(){
+ const r=run(S.seq),n=S.seq.length;
+ $('total').textContent=f2(r.total)+' 秒';$('s_act').textContent=f2(r.act)+' 秒';$('s_wait').textContent=f2(r.wait)+' 秒';$('s_soft').textContent=f2(r.saved)+' 秒';
+ $('s_n').textContent=S.seq.filter(s=>BY[s.id].g!=='etc').length;$('s_mul').textContent=pct(r.mul);
+ $('bar').replaceChildren(...r.out.flatMap((o,i)=>{const w=v=>`${v/r.total*100}%`,a=[];if(o.gap>.004)a.push(el('i',{className:'w',title:`等 ${f2(o.gap)} 秒`,style:'width:'+w(o.gap)}));
+  a.push(el('i',{className:o.soft?'s':'',title:`${BY[S.seq[i].id].name}：${f2(o.start)} 秒开始，占用 ${f2(o.occ)} 秒`,style:'width:'+w(o.occ)}));return a}));
+ $('bar').setAttribute('aria-label',`时间条，共 ${f2(r.total)} 秒`);
+ $('seq').replaceChildren(...S.seq.map((s,i)=>{const x=BY[s.id],o=r.out[i];
+  const li=el('li',{draggable:true,className:(i===sel?'on ':'')+(o.late>.004&&!S.autoWait?'cd':'')},el('span',{className:'t'},`${i+1} · ${f2(o.start)} 秒`),img(x),el('span',{className:'n'},x.name));
+  if(s.sec!==undefined){const q=el('input',{type:'number',min:0,max:60,step:.1,value:s.sec,style:'width:64px'});q.setAttribute('aria-label',x.name+'秒数');q.onclick=e=>e.stopPropagation();q.onchange=()=>{push();s.sec=Math.max(0,+q.value||0);render()};li.append(q,' 秒')}
+  else li.append(el('span',{className:'t'},`占用 ${f2(o.occ)} 秒`));
+  if(o.can){const b=el('button',{type:'button',className:'tag'+(s.off?' off':''),title:'点一下切换是否柔化'},'柔化');b.setAttribute('aria-pressed',!s.off);b.onclick=e=>{e.stopPropagation();push();s.off=!s.off;render()};li.append(b)}
+  if(o.late>.004)li.append(el('span',{className:'tag r'},S.autoWait?`等冷却 ${f2(o.late)}`:`冷却还差 ${f2(o.late)}`));
+  const mk=(t,l,fn,d)=>{const b=el('button',{type:'button',disabled:d},t);b.setAttribute('aria-label',l+x.name);b.onclick=e=>{e.stopPropagation();fn()};return b};
+  li.append(el('div',{className:'ops'},mk('‹','前移',()=>move(i,i-1),i===0),mk('×','删除',()=>del(i)),mk('›','后移',()=>move(i,i+1),i===n-1)));
+  li.onclick=()=>{sel=sel===i?-1:i;render();$('msg').textContent=sel>=0?`已选中第 ${i+1} 个，再点图标会插到它后面`:''};
+  li.ondragstart=e=>{drag=i;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',i)};
+  li.ondragover=e=>{e.preventDefault();li.classList.add('drop')};li.ondragleave=()=>li.classList.remove('drop');
+  li.ondrop=e=>{e.preventDefault();if(drag>=0&&drag!==i)move(drag,drag<i?i-1:i);else render();drag=-1};return li}));
+ if(!n)$('seq').append(el('li',{style:'width:auto;cursor:default;border:0;background:none',className:'sub'},'还没有技能，点上面的图标开始'));
+ $('undo').disabled=!hist.length;$('clear').disabled=$('copy').disabled=!n;store()}
+
+function name(x){return el('td',{},el('span',{},img(x),x.name))}
+function hd(a){return el('thead',{},el('tr',{},...a.map(h=>{const e=el('th',{});e.innerText=h;return e})))}
+function tables(){
+ const sk=DB.items.filter(x=>x.m),td=v=>el('td',{},String(v)),b1=el('tbody');
+ let g='';for(const x of sk){if(x.g!==g){g=x.g;const c=el('td',{colSpan:14},g==='job'?'剑魔技能':'通用技能');b1.append(el('tr',{className:'grp'},c))}
+  const L=el('input',{type:'number',min:0,max:x.m.length,value:lvOf(x)});L.setAttribute('aria-label',x.name+'当前等级');L.onchange=()=>{S.lv[x.id]=Math.min(x.m.length,Math.max(0,Math.round(+L.value||0)));all()};
+  const T=el('input',{type:'number',min:0,max:20,step:.05,value:f2(timeOf(x))});T.setAttribute('aria-label',x.name+'动作占用');T.onchange=()=>{const v=Math.max(0,+T.value||0);S.t[x.id]=spdOf(x)?v*(100+S.as)/(100+AS0):v;all()};
+  const P=el('input',{type:'checkbox',checked:spdOf(x)});P.setAttribute('aria-label',x.name+'随攻速');P.onchange=()=>{const v=timeOf(x);S.spd[x.id]=P.checked;S.t[x.id]=P.checked?v*(100+S.as)/(100+AS0):v;all()};
+  const per=(x.m[x.cap-1]-x.m[0])/(x.cap-1);
+  b1.append(el('tr',{},name(x),td(x.need),td(x.cd0+(x.cd!==x.cd0?`（潜能 ${x.cd}）`:'')),el('td',{},L),td(x.cap),td(x.sp),td(x.hits),td(pct(x.m[0])),td(mulOf(x)?pct(mulOf(x)):'未学'),td(pct(x.m[x.cap-1])),td(pct(per)),td((per/x.sp*100).toFixed(1)+'%'),el('td',{},T),el('td',{},P)))}
+ $('t1').replaceChildren(hd(['技能','学习\n等级','冷却\n（秒）','当前\n等级','85 级\n上限','每级\n技能点','段数','1 级\n倍率','当前\n倍率','上限\n倍率','每级\n增加','每 1 点\n换来','动作占用\n（秒）','随\n攻速']),b1);
+ const lv=[1,6,11,16,21,26,31,36,41];
+ $('t2').replaceChildren(hd(['技能',...lv.map(l=>l+' 级'),'上限\n等级','上限\n倍率']),el('tbody',{},...sk.map(x=>el('tr',{},name(x),...lv.map(l=>td(l<=x.cap?pct(x.m[l-1]):'')),td(x.cap),el('td',{},el('b',{},pct(x.m[x.cap-1])))))));
+ $('t3').replaceChildren(hd(['技能','效果','1 级','6 级','10 级\n（上限）','11 级\n（装备 +1）','说明']),el('tbody',{},...DB.buffs.map(x=>el('tr',{},name(x),td(x.eff),...x.v.map(v=>td((v*100).toFixed(1)+'%')),el('td',{className:'l'},x.note)))))}
+function slots(){const k=Object.keys(S.saved);$('slots').replaceChildren(el('option',{value:''},k.length?'载入已保存…':'没有保存过'),...k.map(n=>el('option',{value:n},n)));$('del').disabled=!k.length}
+function all(){palette();tables();render()}
+
+for(const k of['as','softT','cdr']){$(k).value=S[k];$(k).oninput=()=>{const v=parseFloat($(k).value);if(isFinite(v)&&v>=0){S[k]=k==='cdr'?Math.min(v,80):v;palette();render();if(k==='as')tables()}}}
+$('autoWait').checked=S.autoWait;$('autoWait').onchange=()=>{S.autoWait=$('autoWait').checked;render()};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const q of $('tabs').children){const on=q===b;q.setAttribute('aria-selected',on);$(q.dataset.p).hidden=!on}};
+$('undo').onclick=()=>{if(hist.length){S.seq=JSON.parse(hist.pop());sel=-1;render();$('msg').textContent='已撤销'}};
+$('clear').onclick=()=>{push();S.seq=[];sel=-1;render();$('msg').textContent='已清空，可以点撤销找回'};
+$('demo').onclick=()=>{push();S.seq=DB.demo.map(d=>{const s={id:d[0],k:uid++};if(d[1]!==undefined)s.sec=d[1];return s});sel=-1;S.autoWait=$('autoWait').checked=true;render();$('msg').textContent='已载入示例轴'};
+$('copy').onclick=async()=>{const r=run(S.seq),x=S.seq.map((s,i)=>`${f2(r.out[i].start)}秒 ${BY[s.id].name}${r.out[i].soft?'（柔化）':''}`).join('\n')+`\n放完总时间 ${f2(r.total)} 秒`;
+ try{await navigator.clipboard.writeText(x);$('msg').textContent='已复制到剪贴板'}catch(e){const a=el('textarea',{value:x});document.body.append(a);a.select();$('msg').textContent=document.execCommand('copy')?'已复制到剪贴板':'复制失败，请重试';a.remove()}};
+$('save').onclick=()=>{if(!S.seq.length){$('msg').textContent='排轴是空的，没有保存';return}const n=(prompt('给这套排轴起个名字',$('slots').value||'排轴 '+(Object.keys(S.saved).length+1))||'').trim();if(!n)return;S.saved[n]=JSON.parse(JSON.stringify(S.seq));store();slots();$('slots').value=n;$('msg').textContent='已保存：'+n};
+$('slots').onchange=()=>{const v=S.saved[$('slots').value];if(v){push();S.seq=JSON.parse(JSON.stringify(v)).filter(x=>BY[x.id]);sel=-1;render();$('msg').textContent='已载入：'+$('slots').value}};
+$('del').onclick=()=>{const n=$('slots').value;if(!n){$('msg').textContent='先在左边选一套已保存的排轴';return}if(confirm('删除「'+n+'」？')){delete S.saved[n];store();slots();$('msg').textContent='已删除：'+n}};
+$('reset').onclick=()=>{S.lv={};S.t={};S.spd={};all()};
+slots();all();
+</script>
+</body>
+</html>
