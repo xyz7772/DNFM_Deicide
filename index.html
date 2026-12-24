@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>剑魔排轴与技能数据</title>
 <style>
-:root{--bg:#f4f2ee;--card:#fff;--ink:#1d1b18;--sub:#6b665e;--line:#ddd8cf;--gold:#a86f00;--fill:#f2b705;--soft:#1b7f5c;--softbg:#dff3ea;--bad:#b3261e;--badbg:#fbe4e1;--wait:#cfc9be;--hunt:#1a6fd4;--huntbg:#e2eefc;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#151412;--card:#211f1c;--ink:#f2eee6;--sub:#a59e92;--line:#38342e;--gold:#f2b705;--fill:#f2b705;--soft:#6fd3a8;--softbg:#173a2d;--bad:#ff9a8f;--badbg:#47201c;--wait:#4a453d;--hunt:#5aa9ff;--huntbg:#17304d;color-scheme:dark}}
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1d1b18;--sub:#6b665e;--line:#ddd8cf;--gold:#a86f00;--fill:#f2b705;--soft:#1b7f5c;--softbg:#dff3ea;--bad:#b3261e;--badbg:#fbe4e1;--wait:#cfc9be;--hunt:#1a6fd4;--huntbg:#e2eefc;--pet:#d81f2a;--petbg:#fde3e4;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#151412;--card:#211f1c;--ink:#f2eee6;--sub:#a59e92;--line:#38342e;--gold:#f2b705;--fill:#f2b705;--soft:#6fd3a8;--softbg:#173a2d;--bad:#ff9a8f;--badbg:#47201c;--wait:#4a453d;--hunt:#5aa9ff;--huntbg:#17304d;--pet:#ff4d57;--petbg:#4a1b20;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
 main{max-width:1500px;margin:0 auto;padding:20px 16px 80px}
 h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 10px}
 button,input,select{font:inherit;color:inherit}
+select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);max-width:100%}
 button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
 button:hover:not(:disabled){border-color:var(--gold)}button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -46,12 +47,15 @@ nav button[aria-selected=true]{background:var(--fill);border-color:var(--fill);c
 button.tag{background:var(--softbg);color:var(--soft);cursor:pointer}button.tag.off{background:transparent;color:var(--sub);text-decoration:line-through}
 .tag.r{background:var(--badbg);color:var(--bad)}.seq li.cd .tag.r{background:transparent}
 .ops{display:flex;justify-content:space-between;margin-top:4px}.ops button{padding:0 9px;border-radius:6px;font-size:13px;line-height:24px}
-.seq li.hunt{border-color:var(--hunt);box-shadow:0 0 0 1px var(--hunt)}.seq li.hunt.big2{box-shadow:0 0 0 2px var(--hunt)}
-.seq li.on,.seq li.hunt.on{outline:2px solid var(--gold);outline-offset:3px}
+.seq li.hunt{border-color:var(--hunt);background:var(--huntbg);box-shadow:0 0 0 1px var(--hunt)}
+.seq li.pet{border-color:var(--pet);box-shadow:0 0 0 1px var(--pet)}
+.seq li.hunt.pet{border-color:var(--hunt);box-shadow:0 0 0 1px var(--hunt),0 0 0 4px var(--pet)}
+.tag.p{background:var(--petbg);color:var(--pet)}.seq .tag.h.act{background:var(--hunt);color:var(--card);font-weight:700}
+.seq li.on,.seq li.hunt.on{outline:2px solid var(--gold);outline-offset:5px}
 .tag.h{background:var(--huntbg);color:var(--hunt)}.mk{color:var(--hunt)}
 .red{color:var(--bad);font-weight:700}
 .step{display:inline-flex;gap:3px;align-items:center}.step button{padding:0;width:26px;line-height:26px;border-radius:6px}.step input{width:52px!important}
-.key{display:inline-block;width:14px;height:14px;border:2px solid var(--hunt);border-radius:4px;vertical-align:-2px}
+.key.k2{background:var(--huntbg)}.key.k3{border-color:var(--pet)}.key{display:inline-block;width:14px;height:14px;border:2px solid var(--hunt);border-radius:4px;vertical-align:-2px}
 .pick{display:flex;gap:8px;flex-wrap:wrap}.pick label{border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}.pick label:has(:checked){border-color:var(--hunt);background:var(--huntbg)}
 .scroll{overflow-x:auto;margin:0 -16px;padding:0 16px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -69,7 +73,7 @@ ul.note{margin:0;padding-left:1.2em}ul.note li{margin:4px 0}
 body{font-size:14px}main{padding:12px 8px 60px}.card{padding:10px}h1{font-size:18px}h2{font-size:15px;margin-bottom:8px}
 nav{gap:5px;margin:10px 0 12px}nav button{padding:4px 9px;font-size:13px}
 .pal{gap:5px}.pal button{width:calc((100% - 20px)/5);padding:5px 1px 4px;font-size:11px;line-height:1.25;border-radius:8px}.pal img{width:30px;height:30px;margin-bottom:2px}.pal small{font-size:10px}
-.seq{gap:6px}.seq li{width:calc((100% - 18px)/4);padding:4px 2px;font-size:11px;border-radius:8px}.seq img{width:30px;height:30px;margin:1px auto}.seq .t{font-size:10px}.seq input{width:50px!important;font-size:12px}
+.seq{gap:9px}.seq li{width:calc((100% - 27px)/4);padding:4px 2px;font-size:11px;border-radius:8px}.seq img{width:30px;height:30px;margin:1px auto}.seq .t{font-size:10px}.seq input{width:50px!important;font-size:12px}
 .tag{font-size:10px;padding:1px 4px}.ops{margin-top:3px}.ops button{padding:0 6px;font-size:12px;line-height:22px}
 .scroll{margin:0 -10px;padding:0 10px}th,td{padding:5px 6px}td img{width:24px;height:24px}td:first-child span{gap:5px;font-size:12px;white-space:normal;width:92px;line-height:1.25}th{font-size:12px}
 }
@@ -101,6 +105,7 @@ nav{gap:5px;margin:10px 0 12px}nav button{padding:4px 9px;font-size:13px}
 </div>
 
 <div class="card row">
+<label>套装 <select id="setSel"></select></label>
 <label>攻击速度 <input type="number" id="as" min="0" max="300" step="0.1"> %</label>
 <label>柔化后接招间隔 <input type="number" id="softT" min="0" max="3" step="0.05"> 秒</label>
 <label>冷却缩减 <input type="number" id="cdr" min="0" max="80" step="1"> %</label>
@@ -146,13 +151,12 @@ nav{gap:5px;margin:10px 0 12px}nav button{padding:4px 9px;font-size:13px}
 <label data-fam="超能"><input type="checkbox" id="core"> 消耗超能核心</label>
 </div>
 <p class="sub">黄字填属性面板上的「伤害增加」，不要把套装战斗中的加成再加进去，这里会自动算。</p></div>
-<div class="card"><h2>同一套排轴，换套装对比</h2><div class="scroll"><table id="t6"></table></div>
-<p class="sub">点套装名可以切换。不属于该套装的主动技能（收网时刻 / 超负载）会自动跳过。冷却不同，放完的时间也不同，所以要看「每秒倍率」。</p></div>
-<div class="card"><h2>已保存排轴对比</h2><p class="sub">给每个套装各排一套，在排轴页点「保存」，会连同当时选的套装一起记下来，在这里比较。</p><div class="scroll"><table id="t7"></table></div></div>
+<div class="card"><h2>套装对比</h2><div class="scroll"><table id="t6"></table></div>
+<ul class="note sub" style="margin-top:10px"><li>每个套装用自己的轴来比，在「用哪条轴」里选。默认是该套装的示例轴。</li><li>想用自己的轴：在排轴页选好套装，排好后点「保存」，它就会出现在这个套装的选项里。</li><li>各条轴的时间不同，所以主要看「每秒倍率」。</li></ul></div>
 <div class="card"><h2>当前排轴的总倍率</h2><div class="row" id="huntSum"></div><div class="scroll" style="margin-top:10px"><table id="t5"></table></div></div>
 <div class="card"><h2>追猎印记效果</h2><div class="scroll"><table id="t4"></table></div></div>
 <div class="card"><h2>超能纪元效果</h2><div class="scroll"><table id="t8"></table></div>
-<ul class="note sub" style="margin-top:10px"><li>加成后倍率 = 技能倍率 ×（1 + 黄字 + 套装的伤害增加）×（1 + 套装的技能攻击力）。伤害增加和黄字互相加，技能攻击力单独乘。</li><li>收网给下一个技能，觉醒不吃。超能的加成觉醒也吃，但回路减冷却对觉醒无效。</li><li>没算暴击、属强、潜能、残影和柔化幻影的额外伤害。</li><li>同一档位的追猎和超能，套装自带的力智、物攻、技攻完全一样，所以没列。传世和超凡之间这部分不同，这里没算进去，超凡实际会再高一点。</li></ul></div>
+<ul class="note sub" style="margin-top:10px"><li>加成后倍率 = 技能倍率 ×（1 + 黄字 + 套装的伤害增加）×（1 + 套装的技能攻击力）× 赛丽亚 1.2。伤害增加和黄字互相加，技能攻击力单独乘。</li><li>收网给下一个技能，觉醒不吃。超能的加成觉醒也吃，但回路减冷却对觉醒无效。</li><li>没算暴击、属强、潜能、残影和柔化幻影的额外伤害。</li><li>同一档位的追猎和超能，套装自带的力智、物攻、技攻完全一样，所以没列。传世和超凡之间这部分不同，这里没算进去，超凡实际会再高一点。</li></ul></div>
 </section>
 <section id="five" hidden><div class="card"><h2>每 5 级倍率</h2><p class="sub">放一次、所有段数打满的总和，不含特性、潜能和武器加成。列到 85 级能学的上限。</p><div class="scroll"><table id="t2"></table></div></div></section>
 <section id="buff" hidden><div class="card"><h2>增益技能</h2><div class="scroll"><table id="t3"></table></div></div></section>
@@ -170,6 +174,7 @@ nav{gap:5px;margin:10px 0 12px}nav button{padding:4px 9px;font-size:13px}
 <li><b>超能回路</b>：每用一个技能叠 1 层，最快 1 秒 1 层，最多 5 层。每招按放出之前已有的层数算加成和冷却。</li>
 <li><b>超负载</b>：冷却 150 秒，持续 18 秒，在这段时间里放出的技能都吃到。它的动作时间 0.4 秒是估计值。</li>
 <li><b>追猎 20 层以上</b>：冷却缩短、攻速提高，都会自动算进时间里。极存着的次数按放的那一刻的层数算恢复时间。</li>
+<li><b>赛丽亚之庇佑</b>：最终伤害 ×1.2，单独乘，持续 15 秒，冷却 140 秒。按技能放出的那一刻算，觉醒也吃。</li>
 <li><b>SP</b>：角色升到 85 级共得 13420，再加技能书的 250。示例加点正好用完 13670。索敌刺、十字剑、跃空斩、暗黑斩的第 1 级是自带的，不花 SP。</li>
 <li><b>装备加成</b>：默认给 10～45 级的技能 +1 级，不花 SP；没学的技能不加。</li>
 </ul></div></section>
@@ -181,7 +186,7 @@ const $=i=>document.getElementById(i),AS0=58.3,KEY='jianmo_axis_v1';
 const BY=Object.fromEntries(DB.items.map(x=>[x.id,x]));
 const PTS=[...DB.items.filter(x=>x.m),...DB.passive];
 let ptHist=[];
-const DEF={v:2,as:AS0,softT:.5,cdr:0,autoWait:true,pt:{},gear:{},spTotal:DB.sp,set:'追猎传世',core:true,yel:192,mk0:0,gap:.4,t:{},spd:{},seq:[],saved:{}};
+const DEF={v:2,as:AS0,softT:.5,cdr:0,autoWait:true,pt:{},gear:{},spTotal:DB.sp,set:'追猎传世',core:true,cmp:{},yel:192,mk0:0,gap:.4,t:{},spd:{},seq:[],saved:{}};
 let S=Object.assign({},DEF),hist=[],sel=-1,uid=1;
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o){S=Object.assign({},DEF,o);if(!o.v&&o.lv){S.pt={};for(const x of PTS)if(o.lv[x.id]!==undefined)S.pt[x.id]=Math.max(x.free||0,Math.min(x.cap,o.lv[x.id]-x.gear))}delete S.lv;S.v=2;if(S.set==='传世'||S.set==='超凡')S.set='追猎'+S.set}}catch(e){}
 S.seq=(S.seq||[]).filter(x=>BY[x.id]);S.seq.forEach(x=>x.k=uid++);
@@ -195,9 +200,10 @@ const mulOf=x=>x.m&&lvOf(x)>0?x.m[Math.min(lvOf(x),x.m.length)-1]:0;
 const el=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p){if(k in e)e[k]=p[k];else e.setAttribute(k,p[k])}e.append(...c);return e};
 const img=x=>el('img',{src:x.img,alt:'',draggable:false});
 
+const PET={sec:15,up:1.2};
 function run(seq,key=S.set){
  const H=DB.sets[key]||null,hunt=H&&H.fam==='追猎',core=H&&H.fam==='超能',on=S.core,Y=S.yel/100,cd={},out=[];
- let t=0,act=0,wait=0,saved=0,mul=0,fin=0,plain=0,mk=hunt?Math.min(S.mk0,H.cap):0,tm=0,hu=0,net=false,lay=0,last=-9,oe=-1,used=0;
+ let t=0,act=0,wait=0,saved=0,mul=0,fin=0,plain=0,mk=hunt?Math.min(S.mk0,H.cap):0,tm=0,hu=0,net=false,lay=0,last=-9,oe=-1,used=0,pe=-1,base=0;
  const grow=u=>{if(hunt)mk=Math.min(H.cap,mk+Math.max(0,Math.min(u,hu)-tm)/S.gap);tm=u},C=(a,b)=>on?a:b;
  seq.forEach((s,i)=>{
   const x=BY[s.id];
@@ -211,23 +217,24 @@ function run(seq,key=S.set){
   if(x.cd){const cut=x.nocdr?1:(1-S.cdr/100)*(hot?1-H.cd:core&&!x.awk&&x.m?1-n*C(H.lcd,H.lcd0):1);q.c=x.cd*cut;if(q.n>0)q.n--;if(q.next===null)q.next=start+q.c}
   const fast=hot?H.spd:core?C(H.spd,H.spd0):0,full=s.sec??timeOf(x,fast);
   const can=!!(x.soft&&nx&&nx.job&&nx.id!==x.id),soft=can&&!s.off,occ=soft?Math.min(full,S.softT):full;
-  const m=mulOf(x),got=[];let add=0,atk=0,few='',strong=false,over=false;
+  const m=mulOf(x),got=[];let add=0,atk=0,few='',hit=false,over=false;
   if(x.id==='收网时刻'){if(n>=20){mk-=20;net=true}else few=`差 ${20-n} 层`}
+  if(x.id==='赛丽亚之庇佑')pe=start+PET.sec;
   if(x.id==='超负载'){if(on){oe=start+H.odur;used+=H.ocost}else few='没有核心'}
   if(x.m&&hunt){
    if(n>=10){atk=H.atk;got.push(`技攻 +${pct(H.atk)}`)}
    if(n>=30&&x.need>=40){add+=H.y40;got.push(`40 级以上 +${pct(H.y40)}`)}
-   if(net&&!x.awk){add+=H.net;net=false;got.push(`收网 +${pct(H.net)}`)}strong=add>0}
+   if(net&&!x.awk){add+=H.net;net=false;hit=true;got.push(`收网 +${pct(H.net)}`)}}
   if(x.m&&core){
-   over=start<oe-1e-9;atk=C(H.atk,H.atk0);add=C(H.use,H.use0)+n*C(H.lay,H.lay0)+C(H.dmg,H.dmg0)+(over?H.over:0);strong=over;
+   over=start<oe-1e-9;atk=C(H.atk,H.atk0);add=C(H.use,H.use0)+n*C(H.lay,H.lay0)+C(H.dmg,H.dmg0)+(over?H.over:0);
    got.push(`技攻 +${pct(atk)}`,`超频供能 +${pct(C(H.use,H.use0))}`);if(n)got.push(`回路 ${n} 层 +${pct(n*C(H.lay,H.lay0))}`);if(H.dmg)got.push(`极限驱动 +${pct(C(H.dmg,H.dmg0))}`);if(over)got.push(`超负载 +${pct(H.over)}`);
    if(on)used+=over?2:1;if(lay<H.cap&&start-last>=H.icd-1e-9){lay++;last=start}}
-  const f=(1+Y+add)*(1+atk);mul+=m;plain+=m*(1+Y);fin+=m*f;
+  const f=(1+Y+add)*(1+atk),pet=!!x.m&&start<pe-1e-9,k=pet?PET.up:1;mul+=m;plain+=m*(1+Y);base+=m*f;fin+=m*f*k;
   if(hunt){if(x.m)hu=Math.max(hu,start+x.h*(spdOf(x)?(100+AS0)/(100+S.as+fast):1));else if(x.id==='平A')hu=Math.max(hu,start+occ)}
   if(S.autoWait)wait+=late;act+=occ;saved+=full-occ;
-  out.push({start,occ,full,can,soft,late,gap:start-t,n,got:m?got:[],strong:strong&&m>0,over,f,rel:f/(1+Y),m,few});t=start+occ});
+  out.push({start,occ,full,can,soft,late,gap:start-t,n,got:m?got:[],act:m>0&&(over||hit),over,pet:pet&&m>0,f:f*k,rel:f/(1+Y),m,few});t=start+occ});
  grow(t);if(core&&on&&seq.length)used+=H.per*(Math.floor(t/30)+1);
- return{out,total:t,act,wait,saved,mul,plain,fin,mk:hunt?Math.floor(mk+1e-6):lay,used,H,hunt,core}}
+ return{out,total:t,act,wait,saved,mul,plain,base,fin,mk:hunt?Math.floor(mk+1e-6):lay,used,H,hunt,core}}
 
 const push=()=>{hist.push(JSON.stringify(S.seq));if(hist.length>100)hist.shift()};
 function add(id){push();const s={id,k:uid++};if(BY[id].sec!==undefined)s.sec=BY[id].sec;
@@ -247,17 +254,20 @@ function render(){
  $('total').textContent=f2(r.total)+' 秒';$('s_act').textContent=f2(r.act)+' 秒';$('s_wait').textContent=f2(r.wait)+' 秒';$('s_soft').textContent=f2(r.saved)+' 秒';
  $('s_n').textContent=S.seq.filter(s=>BY[s.id].g!=='etc').length;$('s_mul').textContent=pct(r.mul);$('s_fin').textContent=pct(r.fin);
  const H=r.H,left=S.spTotal-spUsed();$('w_mk').hidden=!H;$('l_mk').textContent=r.core?'消耗核心':'结束时印记';$('s_mk').textContent=r.core?r.used+' 个':r.mk+' 层';$('spwarn').hidden=left>=0;$('spwarn').textContent=left<0?`当前加点 SP 不够，还差 ${-left}`:'';
- $('legend').replaceChildren(...(H?[el('span',{className:'key'}),r.hunt?' 蓝框 = 吃到追猎加成，粗框 = 还吃到 40 级以上加成或收网。':' 蓝框 = 吃到超能加成，粗框 = 在超负载期间放出。',`当前按${H.fam==='追猎'?'追猎印记':'超能纪元'}·${H.tier}、黄字 ${S.yel}% 算。`]:['没有使用套装，可以在「套装对比」页选择。']));
+ $('legend').replaceChildren(...(H?[el('span',{className:'key k2'}),r.hunt?' 蓝框 = 吃到收网的技能，其他加成写在技能下面。':' 蓝框 = 在超负载期间放出的技能，其他加成写在技能下面。',' ',el('span',{className:'key k3'}),' 红框 = 吃到赛丽亚（×1.2，15 秒），两个都吃到时红框套在蓝框外面。',`当前按${H.fam==='追猎'?'追猎印记':'超能纪元'}·${H.tier}、黄字 ${S.yel}% 算。`]:[el('span',{className:'key k3'}),' 红框 = 吃到赛丽亚（×1.2，15 秒）。没有使用套装，可以在「套装对比」页选择。']));
  $('bar').replaceChildren(...r.out.flatMap((o,i)=>{const w=v=>`${v/r.total*100}%`,a=[];if(o.gap>.004)a.push(el('i',{className:'w',title:`等 ${f2(o.gap)} 秒`,style:'width:'+w(o.gap)}));
   a.push(el('i',{className:o.soft?'s':'',title:`${BY[S.seq[i].id].name}：${f2(o.start)} 秒开始，占用 ${f2(o.occ)} 秒`,style:'width:'+w(o.occ)}));return a}));
  $('bar').setAttribute('aria-label',`时间条，共 ${f2(r.total)} 秒`);
  $('seq').replaceChildren(...S.seq.map((s,i)=>{const x=BY[s.id],o=r.out[i];
-  const li=el('li',{draggable:true,className:(i===sel?'on ':'')+(o.got.length?'hunt ':'')+(o.strong?'big2 ':'')+(o.late>.004&&!S.autoWait?'cd':'')},el('span',{className:'t'},`${i+1} · ${f2(o.start)} 秒`),img(x),el('span',{className:'n'},x.name));
+  const li=el('li',{draggable:true,className:(i===sel?'on ':'')+(o.act?'hunt ':'')+(o.pet?'pet ':'')+(o.late>.004&&!S.autoWait?'cd':'')},el('span',{className:'t'},`${i+1} · ${f2(o.start)} 秒`),img(x),el('span',{className:'n'},x.name));
   if(s.sec!==undefined){const q=el('input',{type:'number',min:0,max:60,step:.1,value:s.sec,style:'width:64px'});q.setAttribute('aria-label',x.name+'秒数');q.onclick=e=>e.stopPropagation();q.onchange=()=>{push();s.sec=Math.max(0,+q.value||0);render()};li.append(q,' 秒')}
   else li.append(el('span',{className:'t'},`占用 ${f2(o.occ)} 秒`));
   if(o.can){const b=el('button',{type:'button',className:'tag'+(s.off?' off':''),title:'点一下切换是否柔化'},'柔化');b.setAttribute('aria-pressed',!s.off);b.onclick=e=>{e.stopPropagation();push();s.off=!s.off;render()};li.append(b)}
   if(o.skip){li.style.opacity=.5;li.append(el('span',{className:'tag r'},'本套装没有，跳过'))}else if(H&&(r.hunt||x.m))li.append(el('span',{className:'t mk'},`${r.hunt?'印记':'回路'} ${o.n} 层`));
   if(o.got.length)li.append(el('span',{className:'tag h',title:o.got.join('，')},`${H.fam} ×${o.rel.toFixed(2)}`));
+  if(o.got.some(q=>q[0]==='4'))li.append(el('span',{className:'tag h'},'40级+'));
+  if(o.act)li.append(el('span',{className:'tag h act'},r.core?'超负载':'收网'));
+  if(o.pet)li.append(el('span',{className:'tag p'},'赛丽亚 ×1.2'));
   if(o.few)li.append(el('span',{className:'tag r'},o.few));
   if(o.late>.004)li.append(el('span',{className:'tag r'},S.autoWait?`等冷却 ${f2(o.late)}`:`冷却还差 ${f2(o.late)}`));
   const mk=(t,l,fn,d)=>{const b=el('button',{type:'button',disabled:d},t);b.setAttribute('aria-label',l+x.name);b.onclick=e=>{e.stopPropagation();fn()};return b};
@@ -284,17 +294,26 @@ function gearCell(x){const G=el('input',{type:'number',min:0,max:3,value:gearOf(
 function sp(){const u=spUsed(),l=S.spTotal-u;$('sp_used').textContent=u;$('sp_left').textContent=l;$('sp_left').classList.toggle('red',l<0);$('sp_msg').className=l<0?'red':'sub';$('sp_msg').textContent=l<0?`SP 不够，还差 ${-l}`:l===0?'SP 正好用完':'';$('ptUndo').disabled=!ptHist.length}
 const NAMES=k=>DB.sets[k]?`${DB.sets[k].fam==='追猎'?'追猎印记':'超能纪元'}·${DB.sets[k].tier}`:'不使用套装';
 const sv=n=>Array.isArray(S.saved[n])?{seq:S.saved[n],set:null}:S.saved[n];
+const demoOf=k=>{const H=DB.sets[k];let a=k==='追猎超凡'?DB.demo50:DB.demo;
+ if(!H||H.fam!=='追猎')a=a.filter(d=>d[0]!=='收网时刻');if(H&&H.fam==='超能')a.splice(a.findIndex(d=>d[0]==='赛丽亚之庇佑'),0,['超负载']);
+ return a.map(d=>{const s={id:d[0]};if(d[1]!=null)s.sec=d[1];if(d[2])s.off=true;return s})};
+const savedFor=k=>Object.keys(S.saved).filter(n=>{const s=sv(n).set;return !s||s===k||(!DB.sets[s]&&!DB.sets[k])});
+function axisOf(k){let c=S.cmp[k]||'demo';if(c[0]==='@'&&!savedFor(k).includes(c.slice(1)))c='demo';
+ return{c,seq:c==='demo'?demoOf(k):c==='cur'?S.seq:sv(c.slice(1)).seq.filter(x=>BY[x.id])}}
 function pickSet(k){S.set=k;render()}
 function hunt(r){
  const H=r.H,keys=['不使用',...Object.keys(DB.sets)],td=v=>el('td',{},String(v)),cur=DB.sets[S.set]?S.set:'不使用';
  $('setPick').replaceChildren(...keys.map(k=>{const i=el('input',{type:'radio',name:'set',checked:cur===k});i.onchange=()=>{pickSet(k);document.querySelector('#setPick :checked').focus()};return el('label',{},i,' '+NAMES(k))}));
  for(const e of document.querySelectorAll('[data-fam]'))e.hidden=!H||e.dataset.fam!==H.fam;
- const sec=q=>q.total?q.fin/q.total:0,R=keys.map(k=>[k,run(S.seq,k)]),base=sec(R[0][1]),top=Math.max(...R.map(a=>sec(a[1])));
- $('t6').replaceChildren(hd(['套装','放完总时间','加成后\n总倍率','每秒\n倍率','比不用套装','比最高的']),el('tbody',{},...R.map(([k,q])=>{const b=el('button',{type:'button',className:k===cur?'mk':''},NAMES(k));b.onclick=()=>pickSet(k);const v=sec(q);
-  return el('tr',{},el('td',{},b),td(f2(q.total)+' 秒'),td(pct(q.fin)),el('td',{},el('b',{className:v===top&&v?'mk':''},pct(v))),td(base?(v>=base?'+':'')+((v/base-1)*100).toFixed(1)+'%':'–'),td(top?v===top?'最高':((v/top-1)*100).toFixed(1)+'%':'–'))})));
- const N=Object.keys(S.saved);$('t7').replaceChildren(...(N.length?[hd(['排轴','套装','放完总时间','加成后\n总倍率','每秒\n倍率']),el('tbody',{},...N.map(n=>{const o=sv(n),k=o.set||cur,q=run(o.seq.filter(x=>BY[x.id]),k);return [n,NAMES(k)+(o.set?'':'（没记录，按当前）'),q]}).sort((a,b)=>sec(b[2])-sec(a[2])).map(([n,k,q])=>el('tr',{},el('td',{},n),td(k),td(f2(q.total)+' 秒'),td(pct(q.fin)),el('td',{},el('b',{},pct(sec(q)))))))]:[el('tbody',{},el('tr',{},el('td',{},'还没有保存过排轴')))]));
+ const sec=q=>q.total?q.fin/q.total:0,R=keys.map(k=>{const x=axisOf(k);return[k,run(x.seq,k),x.c,x.seq]}),base=sec(R[0][1]),top=Math.max(...R.map(a=>sec(a[1])));
+ $('t6').replaceChildren(hd(['套装','用哪条轴','放完\n总时间','加成后\n总倍率','每秒\n倍率','比不用\n套装','比最高的','']),el('tbody',{},...R.map(([k,q,c,seq])=>{const v=sec(q);
+  const s=el('select',{},el('option',{value:'demo'},'默认示例轴'),el('option',{value:'cur'},'当前正在排的轴'),...savedFor(k).map(n=>el('option',{value:'@'+n},n)));s.value=c;s.dataset.k='cmp'+k;s.setAttribute('aria-label',NAMES(k)+'用哪条轴');
+  s.onchange=()=>{S.cmp[k]=s.value;render();document.querySelector(`[data-k="cmp${k}"]`).focus()};
+  const b=el('button',{type:'button'},'去编辑');b.setAttribute('aria-label','编辑'+NAMES(k)+'的轴');b.onclick=()=>{push();S.set=k;S.seq=seq.map(x=>({...x,k:uid++}));sel=-1;render();$('tabs').children[0].click();scrollTo(0,0);$('msg').textContent=`正在编辑${NAMES(k)}的轴，改完点「保存」`};
+  return el('tr',{},el('td',{},el('span',{className:k===cur?'mk':''},NAMES(k))),el('td',{},s),td(q.total?f2(q.total)+' 秒':'空'),td(pct(q.fin)),el('td',{},el('b',{className:v===top&&v?'mk':''},pct(v))),td(base&&v?(v>=base?'+':'')+((v/base-1)*100).toFixed(1)+'%':'–'),td(top&&v?v===top?'最高':((v/top-1)*100).toFixed(1)+'%':'–'),el('td',{},b))})));
+ $('setSel').replaceChildren(...keys.map(k=>el('option',{value:k},NAMES(k))));$('setSel').value=cur;
  const st=(a,b,c='')=>el('div',{className:'stat'},el('span',{className:'sub'},a),el('b',{className:c},b));
- $('huntSum').replaceChildren(st('技能总倍率',pct(r.mul)),st('算上黄字',pct(r.plain)),st('再算上套装',pct(r.fin),'mk'),st('套装提升',r.plain?'+'+((r.fin/r.plain-1)*100).toFixed(1)+'%':'–'),...(r.core?[st('消耗核心',r.used+' 个')]:[]));
+ $('huntSum').replaceChildren(st('技能总倍率',pct(r.mul)),st('算上黄字',pct(r.plain)),st('再算上套装',pct(r.base),'mk'),st('套装提升',r.plain?'+'+((r.base/r.plain-1)*100).toFixed(1)+'%':'–'),st('再算上赛丽亚',pct(r.fin)),st('赛丽亚提升',r.base?'+'+((r.fin/r.base-1)*100).toFixed(1)+'%':'–'),...(r.core?[st('消耗核心',r.used+' 个')]:[]));
  const g={};S.seq.forEach((s,i)=>{const o=r.out[i];if(!o.m)return;const a=g[s.id]||(g[s.id]={n:0,m:0,f:0,c:[0,0,0]});a.n++;a.m+=o.m;a.f+=o.m*o.f;
   if(r.hunt)for(const q of o.got)a.c[q[0]==='技'?0:q[0]==='4'?1:2]++;else if(r.core){a.c[0]+=o.n;a.c[1]+=o.over?1:0}});
  const L=Object.entries(g).sort((a,b)=>b[1].f-a[1].f),mid=r.hunt?['吃到\n技攻','吃到\n40 级以上','吃到\n收网']:r.core?['平均\n回路层数','超负载中\n放出']:[];
@@ -315,20 +334,20 @@ function tables(){
  const lv=[1,6,11,16,21,26,31,36,41];
  $('t2').replaceChildren(hd(['技能',...lv.map(l=>l+' 级'),'上限\n等级','上限\n倍率']),el('tbody',{},...sk.map(x=>el('tr',{},name(x),...lv.map(l=>td(l<=x.cap?pct(x.m[l-1]):'')),td(x.cap),el('td',{},el('b',{},pct(x.m[x.cap-1])))))));
  $('t3').replaceChildren(hd(['技能','效果','1 级','6 级','10 级\n（上限）','11 级\n（装备 +1）','说明']),el('tbody',{},...DB.buffs.map(x=>el('tr',{},name(x),td(x.eff),...x.v.map(v=>td((v*100).toFixed(1)+'%')),el('td',{className:'l'},x.note)))))}
-function slots(){const k=Object.keys(S.saved);$('slots').replaceChildren(el('option',{value:''},k.length?'载入已保存…':'没有保存过'),...k.map(n=>el('option',{value:n},n)));$('del').disabled=!k.length}
+function slots(){const k=Object.keys(S.saved);$('slots').replaceChildren(el('option',{value:''},k.length?'载入已保存…':'没有保存过'),...k.map(n=>el('option',{value:n},n+(sv(n).set?`（${NAMES(sv(n).set)}）`:''))));$('del').disabled=!k.length}
 function all(){palette();tables();render()}
 
 for(const k of['as','softT','cdr']){$(k).value=S[k];$(k).oninput=()=>{const v=parseFloat($(k).value);if(isFinite(v)&&v>=0){S[k]=k==='cdr'?Math.min(v,80):v;palette();render();if(k==='as')tables()}}}
+$('setSel').onchange=()=>pickSet($('setSel').value);
 $('core').checked=S.core;$('core').onchange=()=>{S.core=$('core').checked;render()};
 $('autoWait').checked=S.autoWait;$('autoWait').onchange=()=>{S.autoWait=$('autoWait').checked;render()};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const q of $('tabs').children){const on=q===b;q.setAttribute('aria-selected',on);$(q.dataset.p).hidden=!on}};
 $('undo').onclick=()=>{if(hist.length){S.seq=JSON.parse(hist.pop());sel=-1;render();$('msg').textContent='已撤销'}};
 $('clear').onclick=()=>{push();S.seq=[];sel=-1;render();$('msg').textContent='已清空，可以点撤销找回'};
-const demoSeq=()=>{const H=setOf();if(!H||H.fam==='追猎')return DB.demo;const a=DB.demo.filter(d=>d[0]!=='收网时刻');a.splice(a.findIndex(d=>d[0]==='赛丽亚之庇佑'),0,['超负载']);return a};
-$('demo').onclick=()=>{push();S.seq=demoSeq().map(d=>{const s={id:d[0],k:uid++};if(d[1]!==undefined)s.sec=d[1];return s});sel=-1;S.autoWait=$('autoWait').checked=true;render();$('msg').textContent='已载入示例轴'};
+$('demo').onclick=()=>{push();S.seq=demoOf(S.set).map(s=>({...s,k:uid++}));sel=-1;S.autoWait=$('autoWait').checked=true;render();$('msg').textContent='已载入示例轴：'+NAMES(S.set)};
 $('copy').onclick=async()=>{const r=run(S.seq),x=S.seq.map((s,i)=>`${f2(r.out[i].start)}秒 ${BY[s.id].name}${r.out[i].soft?'（柔化）':''}`).join('\n')+`\n放完总时间 ${f2(r.total)} 秒，加成后总倍率 ${pct(r.fin)}`;
  try{await navigator.clipboard.writeText(x);$('msg').textContent='已复制到剪贴板'}catch(e){const a=el('textarea',{value:x});document.body.append(a);a.select();$('msg').textContent=document.execCommand('copy')?'已复制到剪贴板':'复制失败，请重试';a.remove()}};
-$('save').onclick=()=>{if(!S.seq.length){$('msg').textContent='排轴是空的，没有保存';return}const n=(prompt('给这套排轴起个名字',$('slots').value||'排轴 '+(Object.keys(S.saved).length+1))||'').trim();if(!n)return;S.saved[n]={seq:JSON.parse(JSON.stringify(S.seq)),set:S.set};render();slots();$('slots').value=n;$('msg').textContent='已保存：'+n};
+$('save').onclick=()=>{if(!S.seq.length){$('msg').textContent='排轴是空的，没有保存';return}const n=(prompt('给这套排轴起个名字',$('slots').value||'排轴 '+(Object.keys(S.saved).length+1))||'').trim();if(!n)return;S.saved[n]={seq:JSON.parse(JSON.stringify(S.seq)),set:S.set};render();slots();$('slots').value=n;$('msg').textContent=`已保存：${n}（${NAMES(S.set)}），可以在「套装对比」页选它`};
 $('slots').onchange=()=>{const v=S.saved[$('slots').value]&&sv($('slots').value);if(v){push();if(v.set)S.set=v.set;S.seq=JSON.parse(JSON.stringify(v.seq)).filter(x=>BY[x.id]);sel=-1;render();$('msg').textContent='已载入：'+$('slots').value}};
 $('del').onclick=()=>{const n=$('slots').value;if(!n){$('msg').textContent='先在左边选一套已保存的排轴';return}if(confirm('删除「'+n+'」？')){delete S.saved[n];render();slots();$('msg').textContent='已删除：'+n}};
 $('reset').onclick=()=>{S.t={};S.spd={};all()};
