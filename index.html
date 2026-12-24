@@ -63,7 +63,7 @@ ul.note{margin:0;padding-left:1.2em}ul.note li{margin:4px 0}
 <body>
 <main>
 <h1>剑魔排轴与技能数据</h1>
-<div class="sub">客户端 132.4.11.131，85 级版本。动作时间是预估值，误差约 ±0.2 秒。</div>
+<div class="sub">客户端 132.4.11.131，85 级版本。动作时间是预估值。</div>
 <nav role="tablist" id="tabs">
 <button role="tab" data-p="axis" aria-selected="true">排轴</button><button role="tab" data-p="data" aria-selected="false">技能数据</button><button role="tab" data-p="five" aria-selected="false">每 5 级倍率</button><button role="tab" data-p="buff" aria-selected="false">增益技能</button><button role="tab" data-p="help" aria-selected="false">说明</button>
 </nav>
@@ -117,10 +117,10 @@ ul.note{margin:0;padding-left:1.2em}ul.note li{margin:4px 0}
 <li>后面接平A、收网、赛丽亚、等待或通用技能时不柔化，排在最后一个也不柔化。连续两个极也不柔化。</li>
 <li>点技能卡上的「柔化」可以单独关掉或打开。</li>
 <li><b>总时间</b>：从按下第一招，到最后一招动作做完。塔莫斯之袭放完后，召唤出来的塔莫斯还会自己打约 2 秒，不算占用。</li>
-<li><b>随攻速</b>：以面板攻速 58.3% 时观察到的时间为基准，按（1 + 58.3%）÷（1 + 你填的攻速）折算。没实测过的技能用客户端时长 ÷（1 + 攻速）。</li>
-<li>灭、破天击剑、极、地裂和两个觉醒：观察到的时间和客户端原始时长差不多，看起来不受攻速影响，所以默认不折算；塔莫斯之袭要长按，也不折算。这是根据观察推断的，可以在技能数据页改。</li>
+<li><b>随攻速</b>：大多数技能吃攻击速度，时间 = 客户端时长 ÷（1 + 攻速）。蛇腹剑：破、缠和碎魔剑用的是修炼场里观察到的时间，再按攻速折算。</li>
+<li><b>不随攻速</b>：裁决之剑：奉献者是固定速度；弑神剑：极观察到约 2.9 秒，看起来不受攻速影响；唤魔：塔莫斯之袭要长按约 0.6 秒。空绝斩：千刃吃攻速。这些都可以在技能数据页改。</li>
 <li><b>冷却</b>：从按下技能开始算。弑神剑：极按你的潜能算，可存 2 次，每 23 秒恢复 1 次。</li>
-<li>空绝斩：地裂的 1.2 秒不含走位，退步和走回大约再加 1.4 秒，可以插一个「走位」。</li>
+<li>空绝斩：地裂的时间不含走位，退步和走回大约再加 1.4 秒，可以插一个「走位」。</li>
 <li>收网时刻每次消耗 20 层印记，这里不检查印记层数。</li>
 </ul></div></section>
 </main>
