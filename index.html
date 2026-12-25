@@ -185,7 +185,7 @@ nav{gap:5px;margin:10px 0 12px}nav button{padding:4px 9px;font-size:13px}
 <li><b>当前冷却缩减和攻击速度</b>：指放完当前排轴那一刻（选中某一招时，是放完那一招）的数值，等于你填的面板值加上套装现在给的。追猎看印记层数，超能看回路层数，觉醒不吃超能的冷却缩减。</li>
 <li><b>极的内环天赋</b>：魔刃护体让伤害 +30%。双影断罪消耗 1 个幻影再放一遍极，幻影的终结段是 300%；终结段占极的 40%，所以幻影那遍是 1.8 倍，加上本体共 ×2.8。两个都点是 ×3.64，默认都点了，已经算进倍率。</li>
 <li>空绝斩：地裂的时间不含走位，退步和走回大约再加 1.4 秒，可以插一个「走位」。</li>
-<li><b>印记</b>：每命中一段叠 1 层，两层之间至少隔 0.3 秒，几个技能重叠（包括柔化的幻影）也共用这 0.3 秒，修炼场实打 9 套连招，和计算相差不超过 1 层，所以段数打得快的技能叠不了几层。每段的间隔取自客户端，前摇和后摇不出伤；除了蛇腹剑：刺，其他 13 个剑魔技能都在修炼场录像核对过。装备和潜能的附加攻击有时会再多叠 1～2 层，这里没算。魔刃狂舞和灭自己打时按连点加速算，柔化后由幻影慢放，能多叠 1 层左右。例如奉献者 14 段是 10 段（隔 0.08 秒）+ 3 段（隔 0.17 秒）+ 终结 1 段，只能叠 6 层。每个技能单独放能叠几层，看技能数据页。平A 默认 0.4 秒命中 1 次，是估计值。假设每段都打中。收网扣 20 层。</li>
+<li><b>印记</b>：每命中一段叠 1 层，两层之间至少隔 0.3 秒，几个技能重叠（包括柔化的幻影）也共用这 0.3 秒，修炼场实打 9 套连招，和计算相差不超过 1 层，所以段数打得快的技能叠不了几层。每段的间隔取自客户端，前摇和后摇不出伤；除了蛇腹剑：刺，其他 13 个剑魔技能都在修炼场录像核对过。装备和潜能的附加攻击有时会再多叠 1～2 层，这里没算。魔刃狂舞和灭自己打时按连点加速算，柔化后由幻影慢放，能多叠 1 层左右。例如奉献者 14 段是 10 段（隔 0.08 秒）+ 3 段（隔 0.17 秒）+ 终结 1 段，只能叠 6 层。平A 默认 0.4 秒命中 1 次，是估计值。假设每段都打中。收网扣 20 层。</li>
 <li><b>平A 和浮空击（上挑）</b>：都是基础攻击，倍率 = 基础值 ×（1 + 基础精通），基础精通跟着角色等级走，85 级是 +415.3%。浮空击 229% → 1180%，平A 三下是 629%、629%、845%，三下一轮。它们吃不吃套装的加成和残影没有验证，这里保守处理，只算黄字和赛丽亚，也不会用掉收网。浮空击的动作时间按客户端时长和攻速折算，没有实测；在攻击键上往上拖就能放，不占技能格。</li>
 <li><b>收网时刻</b>：至少要 20 层，用掉 20 层。层数不够时会红字提醒，下一招也不会有收网加成。</li>
 <li><b>超能回路</b>：每用一个技能叠 1 层，最快 1 秒 1 层，最多 5 层。每招按放出之前已有的层数算加成和冷却。</li>
@@ -362,16 +362,15 @@ function hunt(r){
  eff('t4','追猎','印记层数',[['上限','最多能叠的层数',v=>v.cap+' 层'],['10 层','技能攻击力（单独乘）',v=>'+'+pct(v.atk)],['20 层','技能冷却（觉醒除外）',v=>'−'+pct(v.cd)],['20 层','攻击速度',v=>'+'+v.spd+'%'],['30 层','40 级以上技能的伤害增加（和黄字相加），觉醒除外',v=>'+'+pct(v.y40)],['40 层','暴击率 ×1.12（没算进倍率）',v=>v.crit?'有':'无'],['收网时刻','用掉 20 层，下一个技能伤害增加（和黄字相加）；冷却 15 秒',v=>'+'+pct(v.net)]]);
  const z=(a,b)=>`${a}（无核心 ${b}）`;
  eff('t8','超能','名称',[['超能驱动','技能攻击力（单独乘），一直有',v=>z('+'+pct(v.atk),pct(v.atk0))],['超频供能','每个技能的伤害增加（和黄字相加）',v=>z('+'+pct(v.use),pct(v.use0))],['超能回路','每层伤害增加（和黄字相加），最多 5 层',v=>z('+'+pct(v.lay),pct(v.lay0))],['超能回路','每层冷却减少，觉醒无效',v=>z('−'+pct(v.lcd),pct(v.lcd0))],['极限驱动','伤害增加（和黄字相加），一直有',v=>v.dmg?z('+'+pct(v.dmg),pct(v.dmg0)):'无'],['极限驱动','攻击速度',v=>v.spd?'+'+v.spd+'%':'无'],['超负载','伤害增加再加（和黄字相加），持续 18 秒；冷却 150 秒，用 40 个核心',v=>'+'+pct(v.over)]])}
-const soloOf=x=>{const f=s=>{let l=-9,n=0;for(const h of hitsOf(x,timeOf(x),s))if(h-l>=S.icd-1e-9){l=h;n++}return n};return x.hts?`${f(false)}（柔化 ${f(true)}）`:f(false)};
 function tables(){
- const sk=DB.items.filter(x=>x.m),td=v=>el('td',{},String(v)),b1=el('tbody'),grp=n=>b1.append(el('tr',{className:'grp'},el('td',{colSpan:19},n)));sp();
+ const sk=DB.items.filter(x=>x.m),td=v=>el('td',{},String(v)),b1=el('tbody'),grp=n=>b1.append(el('tr',{className:'grp'},el('td',{colSpan:17},n)));sp();
  let g='';for(const x of sk){if(x.g!==g){g=x.g;grp(g==='job'?'剑魔技能':'通用技能')}
   const T=el('input',{type:'number',min:0,max:20,step:.05,value:f2(timeOf(x))});T.setAttribute('aria-label',x.name+'动作占用');T.onchange=()=>{const v=Math.max(0,+T.value||0);S.t[x.id]=spdOf(x)?v*(100+S.as)/(100+AS0):v;all()};
   const P=el('input',{type:'checkbox',checked:spdOf(x)});P.setAttribute('aria-label',x.name+'随攻速');P.onchange=()=>{const v=timeOf(x);S.spd[x.id]=P.checked;S.t[x.id]=P.checked?v*(100+S.as)/(100+AS0):v;all()};
   const per=x.cap>1?(x.m[x.cap-1]-x.m[0])/(x.cap-1):0;
-  b1.append(el('tr',{},name(x),step(x),td(x.sp),td(costOf(x)),td(x.cap),gearCell(x),td(lvOf(x)),tpCell(x),td(x.need),td(cdOf(x)!==x.cd0?`${x.cd0}（内环 ${x.cd}）`:x.cd0),td(x.hits),td(soloOf(x)),td(pct(x.m[0])),td(mulOf(x)?pct(mulOf(x))+(talOf(x)>1?`（内环 ${pct(mulOf(x)*talOf(x))}）`:''):'未学'),td(pct(x.m[x.cap-1])),td(per?pct(per):'–'),td(per?(per/x.sp*100).toFixed(1)+'%':'–'),el('td',{},T),el('td',{},P)))}
- grp('增益和被动（只算 SP）');for(const x of DB.passive)b1.append(el('tr',{},name(PIMG(x)),step(x),td(x.sp),td(costOf(x)),td(x.cap),gearCell(x),td(lvOf(x)),td('–'),td(x.need),el('td',{colSpan:10})));
- $('t1').replaceChildren(hd(['技能','加点','每级\nSP','已花\nSP','85 级\n上限','装备\n加成','最终\n等级','TP\n特性','学习\n等级','冷却\n（秒）','段数','单放叠\n几层印记','1 级\n倍率','当前倍率\n（含 TP）','上限\n倍率','每级\n增加','每 1 点\n换来','动作占用\n（秒）','随\n攻速']),b1);
+  b1.append(el('tr',{},name(x),step(x),td(x.sp),td(costOf(x)),td(x.cap),gearCell(x),td(lvOf(x)),tpCell(x),td(x.need),td(cdOf(x)),td(x.hits),td(mulOf(x)?pct(mulOf(x)*talOf(x)):'未学'),td(pct(x.m[x.cap-1])),td(per?pct(per):'–'),td(per?(per/x.sp*100).toFixed(1)+'%':'–'),el('td',{},T),el('td',{},P)))}
+ grp('增益和被动（只算 SP）');for(const x of DB.passive)b1.append(el('tr',{},name(PIMG(x)),step(x),td(x.sp),td(costOf(x)),td(x.cap),gearCell(x),td(lvOf(x)),td('–'),td(x.need),el('td',{colSpan:8})));
+ $('t1').replaceChildren(hd(['技能','加点','每级\nSP','已花\nSP','85 级\n上限','装备\n加成','最终\n等级','TP\n特性','学习\n等级','冷却\n（秒）','段数','当前倍率\n（含 TP）','上限\n倍率','每级\n增加','每 1 点\n换来','动作占用\n（秒）','随\n攻速']),b1);
  const lv=[1,6,11,16,21,26,31,36,41];
  $('t2').replaceChildren(hd(['技能',...lv.map(l=>l+' 级'),'上限\n等级','上限\n倍率']),el('tbody',{},...sk.map(x=>el('tr',{},name(x),...lv.map(l=>td(l<=x.cap?pct(x.m[l-1]):'')),td(x.cap),el('td',{},el('b',{},pct(x.m[x.cap-1])))))));
  $('t3').replaceChildren(hd(['技能','效果','1 级','6 级','10 级\n（上限）','11 级\n（装备 +1）','说明']),el('tbody',{},...DB.buffs.map(x=>el('tr',{},name(x),td(x.eff),...x.v.map(v=>td((v*100).toFixed(1)+'%')),el('td',{className:'l'},x.note)))))}
