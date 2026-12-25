@@ -169,7 +169,7 @@ nav{gap:5px;margin:10px 0 12px}nav button{padding:4px 9px;font-size:13px}
 <div class="card"><h2>当前排轴的总倍率</h2><div class="row" id="huntSum"></div><div class="scroll" style="margin-top:10px"><table id="t5"></table></div></div>
 <div class="card"><h2>追猎印记效果</h2><div class="scroll"><table id="t4"></table></div></div>
 <div class="card"><h2>超能纪元效果</h2><div class="scroll"><table id="t8"></table></div>
-<ul class="note sub" style="margin-top:10px"><li>加成后倍率 = 技能倍率 ×（1 + 黄字 + 套装的伤害增加）×（1 + 套装的技能攻击力）× 赛丽亚 1.2。伤害增加和黄字互相加，技能攻击力单独乘。</li><li>收网给下一个技能，觉醒不吃。超能的加成觉醒也吃，但回路减冷却对觉醒无效。</li><li>潜能只算了极的两个内环天赋和残影。没算暴击、属强、特性和其他潜能。</li><li>同一档位的追猎和超能，套装自带的力智、物攻、技攻完全一样，所以没列。传世和超凡之间这部分不同，这里没算进去，超凡实际会再高一点。</li></ul></div>
+<ul class="note sub" style="margin-top:10px"><li>加成后倍率 = 技能倍率 ×（1 + 黄字 + 套装的伤害增加）×（1 + 套装的技能攻击力）× 赛丽亚 1.2。伤害增加和黄字互相加，技能攻击力单独乘。</li><li>追猎里觉醒（千刃、奉献者）只吃 10 层的技能攻击力和 20 层的攻速；20 层减冷却、30 层加成和收网都不吃。收网给下一个非觉醒技能。超能的加成觉醒也吃，但回路减冷却对觉醒无效。</li><li>潜能只算了极的两个内环天赋和残影。没算暴击、属强、特性和其他潜能。</li><li>同一档位的追猎和超能，套装自带的力智、物攻、技攻完全一样，所以没列。传世和超凡之间这部分不同，这里没算进去，超凡实际会再高一点。</li></ul></div>
 </section>
 <section id="five" hidden><div class="card"><h2>每 5 级倍率</h2><p class="sub">放一次、所有段数打满的总和，不含特性、潜能和武器加成。列到 85 级能学的上限。</p><div class="scroll"><table id="t2"></table></div></div></section>
 <section id="buff" hidden><div class="card"><h2>增益技能</h2><div class="scroll"><table id="t3"></table></div></div></section>
@@ -189,14 +189,14 @@ nav{gap:5px;margin:10px 0 12px}nav button{padding:4px 9px;font-size:13px}
 <li><b>收网时刻</b>：至少要 20 层，用掉 20 层。层数不够时会红字提醒，下一招也不会有收网加成。</li>
 <li><b>超能回路</b>：每用一个技能叠 1 层，最快 1 秒 1 层，最多 5 层。每招按放出之前已有的层数算加成和冷却。</li>
 <li><b>超负载</b>：冷却 150 秒，持续 18 秒，在这段时间里放出的技能都吃到。它的动作时间 0.4 秒是估计值。</li>
-<li><b>追猎 20 层以上</b>：冷却缩短、攻速提高，都会自动算进时间里。极存着的次数按放的那一刻的层数算恢复时间。</li>
+<li><b>追猎 20 层以上</b>：冷却缩短（觉醒除外）、攻速提高，都会自动算进时间里。极存着的次数按放的那一刻的层数算恢复时间。</li>
 <li><b>残影</b>：残影会把技能再打一遍，修炼场实测约 +43%，单独乘。45 级以下的技能共用 5 秒冷却，45 级以上的共用 20 秒，两组互不影响，觉醒没有残影。所以 45 级以上那次残影最好留给极。</li>
 <li><b>赛丽亚之庇佑</b>：最终伤害 ×1.2，单独乘，持续 15 秒，冷却 140 秒。按技能放出的那一刻算，觉醒也吃。</li>
 <li><b>SP</b>：角色升到 85 级共得 13420，再加技能书的 250。示例加点正好用完 13670。索敌刺、十字剑、跃空斩、暗黑斩、浮空击的第 1 级是自带的，不花 SP。</li>
 <li><b>装备加成</b>：默认给 10～45 级的技能 +1 级，不花 SP；没学的技能不加。</li>
 </ul></div></section>
 </main>
-<script src="data/skills.js?v=4fbb07cf"></script>
+<script src="data/skills.js?v=463237e6"></script>
 <script>
 const DB=window.JIANMO_DATA;
 const $=i=>document.getElementById(i),AS0=58.3,KEY='jianmo_axis_v1';
@@ -239,7 +239,7 @@ function run(seq,key=S.set){
   let start=t,late=0;refill(t);
   if(x.cd&&q.n<1){late=q.next-t;if(S.autoWait){start=q.next;refill(start)}}
   const q0=q.n;grow(start);const n=hunt?Math.floor(mk+1e-6):lay,hot=hunt&&n>=20;
-  if(x.cd){const cut=x.nocdr?1:(1-S.cdr/100)*(hot?1-H.cd:core&&!x.awk&&x.m&&!x.base?1-n*C(H.lcd,H.lcd0):1);q.c=xcd*cut;if(q.n>0)q.n--;if(q.next===null)q.next=start+q.c}
+  if(x.cd){const cut=x.nocdr?1:(1-S.cdr/100)*(hot&&!x.awk?1-H.cd:core&&!x.awk&&x.m&&!x.base?1-n*C(H.lcd,H.lcd0):1);q.c=xcd*cut;if(q.n>0)q.n--;if(q.next===null)q.next=start+q.c}
   const fast=hot?H.spd:core?C(H.spd,H.spd0):0,full=s.sec??timeOf(x,fast);
   const can=!!(x.soft&&nx&&nx.job&&nx.id!==x.id),soft=can&&!s.off,occ=soft?Math.min(full,S.softT):full;
   const nA=x.dmg?Math.floor(occ/S.aHit+1e-6):0,m=x.dmg?Array.from({length:nA},(_,i)=>x.dmg[i%3]).reduce((a,b)=>a+b,0):mulOf(x)*talOf(x),got=[];let add=0,atk=0,few='',boost=false,over=false;
@@ -248,7 +248,7 @@ function run(seq,key=S.set){
   if(x.id==='超负载'){if(on){oe=start+H.odur;used+=H.ocost}else few='没有核心'}
   if(x.m&&!x.base&&hunt){
    if(n>=10){atk=H.atk;got.push(`技攻 +${pct(H.atk)}`)}
-   if(n>=30&&x.need>=40){add+=H.y40;got.push(`40 级以上 +${pct(H.y40)}`)}
+   if(n>=30&&x.need>=40&&!x.awk){add+=H.y40;got.push(`40 级以上 +${pct(H.y40)}`)}
    if(net&&!x.awk){add+=H.net;net=false;boost=true;got.push(`收网 +${pct(H.net)}`)}}
   if(x.m&&!x.base&&core){
    over=start<oe-1e-9;atk=C(H.atk,H.atk0);add=C(H.use,H.use0)+n*C(H.lay,H.lay0)+C(H.dmg,H.dmg0)+(over?H.over:0);
@@ -355,7 +355,7 @@ function hunt(r){
  const L=Object.entries(g).sort((a,b)=>b[1].f-a[1].f),mid=r.hunt?['吃到\n技攻','吃到\n40 级以上','吃到\n收网']:r.core?['平均\n回路层数','超负载中\n放出']:[];
  $('t5').replaceChildren(...(L.length?[hd(['技能','次数',...mid,'技能\n倍率','加成后\n倍率','占比']),el('tbody',{},...L.map(([k,a])=>el('tr',{},name(BY[k]),td(a.n),...(r.hunt?a.c.map(td):r.core?[td((a.c[0]/a.n).toFixed(1)),td(a.c[1])]:[]),td(pct(a.m)),td(pct(a.f)),td((a.f/r.fin*100).toFixed(1)+'%'))))]:[el('tbody',{},el('tr',{},el('td',{},'排轴是空的，先去排轴页加技能')))]));
  const eff=(id,fam,h,rows)=>{const A=Object.entries(DB.sets).filter(a=>a[1].fam===fam);$(id).replaceChildren(hd([h,'效果',...A.map(a=>a[1].tier)]),el('tbody',{},...rows.map(([a,b,f])=>el('tr',{},el('td',{},a),el('td',{className:'l'},b),...A.map(([k,v])=>el('td',{},k===S.set?el('b',{className:'mk'},f(v)):f(v)))))))};
- eff('t4','追猎','印记层数',[['上限','最多能叠的层数',v=>v.cap+' 层'],['10 层','技能攻击力（单独乘）',v=>'+'+pct(v.atk)],['20 层','所有技能冷却',v=>'−'+pct(v.cd)],['20 层','攻击速度',v=>'+'+v.spd+'%'],['30 层','40 级以上技能的伤害增加（和黄字相加）',v=>'+'+pct(v.y40)],['40 层','暴击率 ×1.12（没算进倍率）',v=>v.crit?'有':'无'],['收网时刻','用掉 20 层，下一个技能伤害增加（和黄字相加）；冷却 15 秒',v=>'+'+pct(v.net)]]);
+ eff('t4','追猎','印记层数',[['上限','最多能叠的层数',v=>v.cap+' 层'],['10 层','技能攻击力（单独乘）',v=>'+'+pct(v.atk)],['20 层','技能冷却（觉醒除外）',v=>'−'+pct(v.cd)],['20 层','攻击速度',v=>'+'+v.spd+'%'],['30 层','40 级以上技能的伤害增加（和黄字相加），觉醒除外',v=>'+'+pct(v.y40)],['40 层','暴击率 ×1.12（没算进倍率）',v=>v.crit?'有':'无'],['收网时刻','用掉 20 层，下一个技能伤害增加（和黄字相加）；冷却 15 秒',v=>'+'+pct(v.net)]]);
  const z=(a,b)=>`${a}（无核心 ${b}）`;
  eff('t8','超能','名称',[['超能驱动','技能攻击力（单独乘），一直有',v=>z('+'+pct(v.atk),pct(v.atk0))],['超频供能','每个技能的伤害增加（和黄字相加）',v=>z('+'+pct(v.use),pct(v.use0))],['超能回路','每层伤害增加（和黄字相加），最多 5 层',v=>z('+'+pct(v.lay),pct(v.lay0))],['超能回路','每层冷却减少，觉醒无效',v=>z('−'+pct(v.lcd),pct(v.lcd0))],['极限驱动','伤害增加（和黄字相加），一直有',v=>v.dmg?z('+'+pct(v.dmg),pct(v.dmg0)):'无'],['极限驱动','攻击速度',v=>v.spd?'+'+v.spd+'%':'无'],['超负载','伤害增加再加（和黄字相加），持续 18 秒；冷却 150 秒，用 40 个核心',v=>'+'+pct(v.over)]])}
 const soloOf=x=>{const f=s=>{let l=-9,n=0;for(const h of hitsOf(x,timeOf(x),s))if(h-l>=S.icd-1e-9){l=h;n++}return n};return x.hts?`${f(false)}（柔化 ${f(true)}）`:f(false)};
