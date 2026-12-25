@@ -148,11 +148,12 @@ nav{gap:5px;margin:10px 0 12px}nav button{padding:4px 9px;font-size:13px}
 <div class="card sum"><div class="row">
 <div><div class="sub">剩余 SP</div><div class="big" id="sp_left">0</div></div>
 <div class="stat"><span class="sub">已用</span><b id="sp_used">0</b></div>
+<div class="stat"><span class="sub">TP 已用</span><b id="tp_used">0</b></div>
 <label>SP 总量 <input type="number" id="spTotal" min="0" max="99999" step="10" style="width:86px"></label>
 <div class="row" style="gap:6px"><button id="ptDemo">载入示例加点</button><button id="ptClear">清空加点</button><button id="ptUndo">撤销</button></div>
 </div><div id="sp_msg" aria-live="polite" style="min-height:1.6em"></div></div>
 <div class="card"><h2>潜能天赋</h2><div class="row"><label><input type="checkbox" id="inner"> 极·魔刃护体（伤害 +30%，23 秒冷却，可存 2 次；不点是 45 秒、1 次）</label><label><input type="checkbox" id="dbl"> 极·双影断罪（幻影再放一遍，共 ×2.8）</label><label><input type="checkbox" id="shd"> 残影·协同打击（残影再打一遍，+43%）</label></div></div>
-<div class="card"><h2>技能数据</h2><p class="sub">加点、装备加成和动作时间可以直接改，排轴会跟着变。勾了「随攻速」的会按排轴页的攻击速度折算。<button id="reset">恢复默认动作时间</button></p><div class="scroll"><table id="t1"></table></div></div></section>
+<div class="card"><h2>技能数据</h2><p class="sub">加点、装备加成、TP 特性和动作时间可以直接改，排轴会跟着变。勾了「随攻速」的会按排轴页的攻击速度折算。<button id="reset">恢复默认动作时间</button></p><div class="scroll"><table id="t1"></table></div></div></section>
 <section id="hunt" hidden>
 <div class="card"><h2>选择套装</h2>
 <div class="pick" id="setPick" role="radiogroup" aria-label="套装"></div>
@@ -169,7 +170,7 @@ nav{gap:5px;margin:10px 0 12px}nav button{padding:4px 9px;font-size:13px}
 <div class="card"><h2>当前排轴的总倍率</h2><div class="row" id="huntSum"></div><div class="scroll" style="margin-top:10px"><table id="t5"></table></div></div>
 <div class="card"><h2>追猎印记效果</h2><div class="scroll"><table id="t4"></table></div></div>
 <div class="card"><h2>超能纪元效果</h2><div class="scroll"><table id="t8"></table></div>
-<ul class="note sub" style="margin-top:10px"><li>加成后倍率 = 技能倍率 ×（1 + 黄字 + 套装的伤害增加）×（1 + 套装的技能攻击力）× 赛丽亚 1.2。伤害增加和黄字互相加，技能攻击力单独乘。</li><li>追猎里觉醒（千刃、奉献者）只吃 10 层的技能攻击力和 20 层的攻速；20 层减冷却、30 层加成和收网都不吃。收网给下一个非觉醒技能。超能的加成觉醒也吃，但回路减冷却对觉醒无效。</li><li>潜能只算了极的两个内环天赋和残影。没算暴击、属强、特性和其他潜能。</li><li>同一档位的追猎和超能，套装自带的力智、物攻、技攻完全一样，所以没列。传世和超凡之间这部分不同，这里没算进去，超凡实际会再高一点。</li></ul></div>
+<ul class="note sub" style="margin-top:10px"><li>加成后倍率 = 技能倍率 ×（1 + 黄字 + 套装的伤害增加）×（1 + 套装的技能攻击力）× 赛丽亚 1.2。伤害增加和黄字互相加，技能攻击力单独乘。</li><li>追猎里觉醒（千刃、奉献者）只吃 10 层的技能攻击力和 20 层的攻速；20 层减冷却、30 层加成和收网都不吃。收网给下一个非觉醒技能。超能的加成觉醒也吃，但回路减冷却对觉醒无效。</li><li>潜能只算了极的两个内环天赋和残影。没算暴击、属强和其他潜能。</li><li>同一档位的追猎和超能，套装自带的力智、物攻、技攻完全一样，所以没列。传世和超凡之间这部分不同，这里没算进去，超凡实际会再高一点。</li></ul></div>
 </section>
 <section id="five" hidden><div class="card"><h2>每 5 级倍率</h2><p class="sub">放一次、所有段数打满的总和，不含特性、潜能和武器加成。列到 85 级能学的上限。</p><div class="scroll"><table id="t2"></table></div></div></section>
 <section id="buff" hidden><div class="card"><h2>增益技能</h2><div class="scroll"><table id="t3"></table></div></div></section>
@@ -193,17 +194,18 @@ nav{gap:5px;margin:10px 0 12px}nav button{padding:4px 9px;font-size:13px}
 <li><b>残影</b>：残影会把技能再打一遍，修炼场实测约 +43%，单独乘。45 级以下的技能共用 5 秒冷却，45 级以上的共用 20 秒，两组互不影响，觉醒没有残影。所以 45 级以上那次残影最好留给极。</li>
 <li><b>赛丽亚之庇佑</b>：最终伤害 ×1.2，单独乘，持续 15 秒，冷却 140 秒。按技能放出的那一刻算，觉醒也吃。</li>
 <li><b>SP</b>：角色升到 85 级共得 13420，再加技能书的 250。示例加点正好用完 13670。索敌刺、十字剑、跃空斩、暗黑斩、浮空击的第 1 级是自带的，不花 SP。</li>
+<li><b>TP 特性（强化-xx）</b>：1 级让该技能伤害 +8%，之后每级 +3%，单独乘，已经算进当前倍率和排轴。觉醒没有特性。剑魔技能每级 2 点，通用技能每级 1 点。85 级时弑神剑：极最多 3 级，其他按最多 5 级处理。示例加点是塔莫斯 5，破天、地裂、极各 3，缠、碎魔剑、狂舞、灭、旋各 1。</li>
 <li><b>装备加成</b>：默认给 10～45 级的技能 +1 级，不花 SP；没学的技能不加。</li>
 </ul></div></section>
 </main>
-<script src="data/skills.js?v=463237e6"></script>
+<script src="data/skills.js?v=f1a291c9"></script>
 <script>
 const DB=window.JIANMO_DATA;
 const $=i=>document.getElementById(i),AS0=58.3,KEY='jianmo_axis_v1';
 const BY=Object.fromEntries(DB.items.map(x=>[x.id,x]));
 const PTS=[...DB.items.filter(x=>x.m),...DB.passive];
 let ptHist=[];
-const DEF={v:3,as:AS0,softT:.2,cdr:0,autoWait:true,pt:{},gear:{},spTotal:DB.sp,set:'追猎传世',core:true,inner:true,dbl:true,shd:true,cmp:{},yel:192,mk0:0,icd:.3,aHit:.4,t:{},spd:{},seq:[],saved:{}};
+const DEF={v:3,as:AS0,softT:.2,cdr:0,autoWait:true,pt:{},gear:{},tp:{},spTotal:DB.sp,set:'追猎传世',core:true,inner:true,dbl:true,shd:true,cmp:{},yel:192,mk0:0,icd:.3,aHit:.4,t:{},spd:{},seq:[],saved:{}};
 let S=Object.assign({},DEF),hist=[],sel=-1,uid=1;
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o){S=Object.assign({},DEF,o);if(!o.v&&o.lv){S.pt={};for(const x of PTS)if(o.lv[x.id]!==undefined)S.pt[x.id]=Math.max(x.free||0,Math.min(x.cap,o.lv[x.id]-x.gear))}delete S.lv;S.v=2;if(S.set==='传世'||S.set==='超凡')S.set='追猎'+S.set;if((o.v||0)<3){if(S.softT===.5)S.softT=.2;S.v=3}}}catch(e){}
 S.seq=(S.seq||[]).filter(x=>BY[x.id]);S.seq.forEach(x=>x.k=uid++);
@@ -213,7 +215,8 @@ const ptOf=x=>S.pt[x.id]??x.pt,gearOf=x=>S.gear[x.id]??x.gear,lvOf=x=>ptOf(x)>0?
 const spUsed=()=>PTS.reduce((a,x)=>a+costOf(x),0),setOf=()=>DB.sets[S.set]||null;
 const spdOf=x=>S.spd[x.id]??x.spd,baseT=x=>S.t[x.id]??x.t;
 const timeOf=(x,b=0)=>baseT(x)*(spdOf(x)?(100+AS0)/(100+S.as+b):1);
-const mulOf=x=>x.m&&lvOf(x)>0?x.m[Math.min(lvOf(x),x.m.length)-1]:0;
+// TP 特性（强化-xx）：1 级 +8%，之后每级 +3%
+const tpOf=x=>x.tpm?S.tp[x.id]??x.tp:0,tpUp=x=>tpOf(x)>0?.05+.03*tpOf(x):0,mulOf=x=>x.m&&lvOf(x)>0?x.m[Math.min(lvOf(x),x.m.length)-1]*(1+tpUp(x)):0;
 const el=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p){if(k in e)e[k]=p[k];else e.setAttribute(k,p[k])}e.append(...c);return e};
 const img=x=>el('img',{src:x.img,alt:'',draggable:false});
 
@@ -314,7 +317,7 @@ function name(x){return el('td',{},el('span',{},img(x),x.name))}
 function hd(a){return el('thead',{},el('tr',{},...a.map(h=>{const e=el('th',{});e.innerText=h;return e})))}
 const svg=n=>"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='31' fill='%23181818'/><g fill='none' stroke='"+n+"' stroke-width='4'><circle cx='32' cy='32' r='15'/><path d='M32 6v18M32 40v18M6 32h18M40 32h18'/></g></svg>";
 const PIMG=x=>({name:x.id,img:(DB.buffs.find(b=>b.name===x.id)||{}).img||svg(x.id==='魔法暴击'?'%237db4ff':'%236fe0a0')});
-const ptSave=()=>{ptHist.push(JSON.stringify([S.pt,S.gear]));if(ptHist.length>100)ptHist.shift()};
+const ptSave=()=>{ptHist.push(JSON.stringify([S.pt,S.gear,S.tp]));if(ptHist.length>100)ptHist.shift()};
 function setPt(x,v,key){v=Math.min(x.cap,Math.max(x.free||0,Math.round(v||0)));if(v===ptOf(x))return tables();const up=v>ptOf(x);ptSave();S.pt[x.id]=v;all();
  if(up&&S.spTotal-spUsed()<0)$('sp_msg').textContent=`SP 不够，还差 ${spUsed()-S.spTotal}（${x.id} 已加到 ${v} 级）`;
  const f=document.querySelector(`[data-k="${key}"]`);if(f&&!f.disabled)f.focus()}
@@ -322,7 +325,8 @@ function step(x){const v=ptOf(x),b=(t,d,k)=>{const e=el('button',{type:'button',
  const L=el('input',{type:'number',min:x.free||0,max:x.cap,value:v});L.dataset.k=x.id+'i';L.setAttribute('aria-label',x.id+'加点');L.onchange=()=>setPt(x,+L.value,x.id+'i');
  return el('td',{},el('span',{className:'step'},b('−',-1,'-'),L,b('+',1,'+')))}
 function gearCell(x){const G=el('input',{type:'number',min:0,max:3,value:gearOf(x),style:'width:48px'});G.setAttribute('aria-label',x.id+'装备加成');G.onchange=()=>{ptSave();S.gear[x.id]=Math.min(3,Math.max(0,Math.round(+G.value||0)));all()};return el('td',{},G)}
-function sp(){const u=spUsed(),l=S.spTotal-u;$('sp_used').textContent=u;$('sp_left').textContent=l;$('sp_left').classList.toggle('red',l<0);$('sp_msg').className=l<0?'red':'sub';$('sp_msg').textContent=l<0?`SP 不够，还差 ${-l}`:l===0?'SP 正好用完':'';$('ptUndo').disabled=!ptHist.length}
+function tpCell(x){if(!x.tpm)return el('td',{},'–');const G=el('input',{type:'number',min:0,max:x.tpm,value:tpOf(x),style:'width:48px'});G.dataset.k=x.id+'tp';G.setAttribute('aria-label',x.id+'TP 特性等级');G.onchange=()=>{ptSave();S.tp[x.id]=Math.min(x.tpm,Math.max(0,Math.round(+G.value||0)));all();document.querySelector(`[data-k="${x.id}tp"]`).focus()};return el('td',{},G,el('small',{className:'sub'},tpUp(x)?` +${pct(tpUp(x))}`:''))}
+function sp(){$('tp_used').textContent=PTS.reduce((a,x)=>a+(x.tpm?tpOf(x)*x.tpc:0),0);const u=spUsed(),l=S.spTotal-u;$('sp_used').textContent=u;$('sp_left').textContent=l;$('sp_left').classList.toggle('red',l<0);$('sp_msg').className=l<0?'red':'sub';$('sp_msg').textContent=l<0?`SP 不够，还差 ${-l}`:l===0?'SP 正好用完':'';$('ptUndo').disabled=!ptHist.length}
 const NAMES=k=>DB.sets[k]?`${DB.sets[k].fam==='追猎'?'追猎印记':'超能纪元'}·${DB.sets[k].tier}`:'不使用套装';
 const sv=n=>Array.isArray(S.saved[n])?{seq:S.saved[n],set:null}:S.saved[n];
 const demoOf=k=>{const a=(DB.demos[k]||DB.demos['不使用']).map(d=>{const s={id:d[0]};if(d[1]!=null)s.sec=d[1];if(d[2])s.off=true;return s});if(S.inner)return a;
@@ -360,14 +364,14 @@ function hunt(r){
  eff('t8','超能','名称',[['超能驱动','技能攻击力（单独乘），一直有',v=>z('+'+pct(v.atk),pct(v.atk0))],['超频供能','每个技能的伤害增加（和黄字相加）',v=>z('+'+pct(v.use),pct(v.use0))],['超能回路','每层伤害增加（和黄字相加），最多 5 层',v=>z('+'+pct(v.lay),pct(v.lay0))],['超能回路','每层冷却减少，觉醒无效',v=>z('−'+pct(v.lcd),pct(v.lcd0))],['极限驱动','伤害增加（和黄字相加），一直有',v=>v.dmg?z('+'+pct(v.dmg),pct(v.dmg0)):'无'],['极限驱动','攻击速度',v=>v.spd?'+'+v.spd+'%':'无'],['超负载','伤害增加再加（和黄字相加），持续 18 秒；冷却 150 秒，用 40 个核心',v=>'+'+pct(v.over)]])}
 const soloOf=x=>{const f=s=>{let l=-9,n=0;for(const h of hitsOf(x,timeOf(x),s))if(h-l>=S.icd-1e-9){l=h;n++}return n};return x.hts?`${f(false)}（柔化 ${f(true)}）`:f(false)};
 function tables(){
- const sk=DB.items.filter(x=>x.m),td=v=>el('td',{},String(v)),b1=el('tbody'),grp=n=>b1.append(el('tr',{className:'grp'},el('td',{colSpan:18},n)));sp();
+ const sk=DB.items.filter(x=>x.m),td=v=>el('td',{},String(v)),b1=el('tbody'),grp=n=>b1.append(el('tr',{className:'grp'},el('td',{colSpan:19},n)));sp();
  let g='';for(const x of sk){if(x.g!==g){g=x.g;grp(g==='job'?'剑魔技能':'通用技能')}
   const T=el('input',{type:'number',min:0,max:20,step:.05,value:f2(timeOf(x))});T.setAttribute('aria-label',x.name+'动作占用');T.onchange=()=>{const v=Math.max(0,+T.value||0);S.t[x.id]=spdOf(x)?v*(100+S.as)/(100+AS0):v;all()};
   const P=el('input',{type:'checkbox',checked:spdOf(x)});P.setAttribute('aria-label',x.name+'随攻速');P.onchange=()=>{const v=timeOf(x);S.spd[x.id]=P.checked;S.t[x.id]=P.checked?v*(100+S.as)/(100+AS0):v;all()};
   const per=x.cap>1?(x.m[x.cap-1]-x.m[0])/(x.cap-1):0;
-  b1.append(el('tr',{},name(x),step(x),td(x.sp),td(costOf(x)),td(x.cap),gearCell(x),td(lvOf(x)),td(x.need),td(cdOf(x)!==x.cd0?`${x.cd0}（内环 ${x.cd}）`:x.cd0),td(x.hits),td(soloOf(x)),td(pct(x.m[0])),td(mulOf(x)?pct(mulOf(x))+(talOf(x)>1?`（内环 ${pct(mulOf(x)*talOf(x))}）`:''):'未学'),td(pct(x.m[x.cap-1])),td(per?pct(per):'–'),td(per?(per/x.sp*100).toFixed(1)+'%':'–'),el('td',{},T),el('td',{},P)))}
- grp('增益和被动（只算 SP）');for(const x of DB.passive)b1.append(el('tr',{},name(PIMG(x)),step(x),td(x.sp),td(costOf(x)),td(x.cap),gearCell(x),td(lvOf(x)),td(x.need),el('td',{colSpan:10})));
- $('t1').replaceChildren(hd(['技能','加点','每级\nSP','已花\nSP','85 级\n上限','装备\n加成','最终\n等级','学习\n等级','冷却\n（秒）','段数','单放叠\n几层印记','1 级\n倍率','当前\n倍率','上限\n倍率','每级\n增加','每 1 点\n换来','动作占用\n（秒）','随\n攻速']),b1);
+  b1.append(el('tr',{},name(x),step(x),td(x.sp),td(costOf(x)),td(x.cap),gearCell(x),td(lvOf(x)),tpCell(x),td(x.need),td(cdOf(x)!==x.cd0?`${x.cd0}（内环 ${x.cd}）`:x.cd0),td(x.hits),td(soloOf(x)),td(pct(x.m[0])),td(mulOf(x)?pct(mulOf(x))+(talOf(x)>1?`（内环 ${pct(mulOf(x)*talOf(x))}）`:''):'未学'),td(pct(x.m[x.cap-1])),td(per?pct(per):'–'),td(per?(per/x.sp*100).toFixed(1)+'%':'–'),el('td',{},T),el('td',{},P)))}
+ grp('增益和被动（只算 SP）');for(const x of DB.passive)b1.append(el('tr',{},name(PIMG(x)),step(x),td(x.sp),td(costOf(x)),td(x.cap),gearCell(x),td(lvOf(x)),td('–'),td(x.need),el('td',{colSpan:10})));
+ $('t1').replaceChildren(hd(['技能','加点','每级\nSP','已花\nSP','85 级\n上限','装备\n加成','最终\n等级','TP\n特性','学习\n等级','冷却\n（秒）','段数','单放叠\n几层印记','1 级\n倍率','当前倍率\n（含 TP）','上限\n倍率','每级\n增加','每 1 点\n换来','动作占用\n（秒）','随\n攻速']),b1);
  const lv=[1,6,11,16,21,26,31,36,41];
  $('t2').replaceChildren(hd(['技能',...lv.map(l=>l+' 级'),'上限\n等级','上限\n倍率']),el('tbody',{},...sk.map(x=>el('tr',{},name(x),...lv.map(l=>td(l<=x.cap?pct(x.m[l-1]):'')),td(x.cap),el('td',{},el('b',{},pct(x.m[x.cap-1])))))));
  $('t3').replaceChildren(hd(['技能','效果','1 级','6 级','10 级\n（上限）','11 级\n（装备 +1）','说明']),el('tbody',{},...DB.buffs.map(x=>el('tr',{},name(x),td(x.eff),...x.v.map(v=>td((v*100).toFixed(1)+'%')),el('td',{className:'l'},x.note)))))}
@@ -391,9 +395,9 @@ $('save').onclick=()=>{if(!S.seq.length){$('msg').textContent='排轴是空的�
 $('slots').onchange=()=>{const v=S.saved[$('slots').value]&&sv($('slots').value);if(v){push();if(v.set)S.set=v.set;S.seq=JSON.parse(JSON.stringify(v.seq)).filter(x=>BY[x.id]);sel=-1;render();$('msg').textContent='已载入：'+$('slots').value}};
 $('del').onclick=()=>{const n=$('slots').value;if(!n){$('msg').textContent='先在左边选一套已保存的排轴';return}if(confirm('删除「'+n+'」？')){delete S.saved[n];render();slots();$('msg').textContent='已删除：'+n}};
 $('reset').onclick=()=>{S.t={};S.spd={};all()};
-$('ptDemo').onclick=()=>{ptSave();S.pt={};S.gear={};S.spTotal=DB.sp;$('spTotal').value=DB.sp;all();$('sp_msg').textContent='已载入示例加点，SP 正好用完'};
-$('ptClear').onclick=()=>{ptSave();S.pt=Object.fromEntries(PTS.map(x=>[x.id,x.free||0]));all();$('sp_msg').textContent='已清空，可以点撤销找回'};
-$('ptUndo').onclick=()=>{if(ptHist.length){[S.pt,S.gear]=JSON.parse(ptHist.pop());all()}};
+$('ptDemo').onclick=()=>{ptSave();S.pt={};S.gear={};S.tp={};S.spTotal=DB.sp;$('spTotal').value=DB.sp;all();$('sp_msg').textContent='已载入示例加点，SP 正好用完'};
+$('ptClear').onclick=()=>{ptSave();S.pt=Object.fromEntries(PTS.map(x=>[x.id,x.free||0]));S.tp=Object.fromEntries(PTS.filter(x=>x.tpm).map(x=>[x.id,0]));all();$('sp_msg').textContent='已清空，可以点撤销找回'};
+$('ptUndo').onclick=()=>{if(ptHist.length){[S.pt,S.gear,S.tp]=JSON.parse(ptHist.pop());all()}};
 for(const[k,lo,hi]of[['spTotal',0,99999],['yel',0,5000],['mk0',0,50],['icd',.1,5],['aHit',.1,5]]){$(k).value=S[k];$(k).oninput=()=>{const v=parseFloat($(k).value);if(isFinite(v)&&v>=lo&&v<=hi){S[k]=v;sp();if(k==='icd')tables();render()}};$(k).onchange=()=>{$(k).value=S[k]}}
 slots();all();
 </script>
